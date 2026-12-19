@@ -39,6 +39,7 @@ Casca: `.ct-app` > `nav.ct-trilho` + `main.ct-meio`. Dentro do `main`: `header.c
 | Filtro | `.ct-filtro` com botões `aria-pressed` |
 | Tabela densa | `table.ct-tabela`, números em `td.is-num` |
 | Aviso de demonstração | `p.ct-aviso` |
+| Menu que acompanha a rolagem | links `href="#id-da-seção"` no `.ct-trilho`: o item da seção na tela fica marcado sozinho. Em app com rotas, marque `aria-current="page"` no item da rota |
 | Selo com número no menu | `<span class="ct-conta" aria-label="3 novos">3</span>` dentro do `a` do trilho |
 | Item ativo cheio de acento | `nav.ct-trilho.is-cheio` (o ícone vira pílula cheia) |
 | Cores de estado | `.ct-sobe`, `.ct-desce`, `.ct-acento`, `.ct-apagado` |

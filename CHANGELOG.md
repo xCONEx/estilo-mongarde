@@ -1,5 +1,11 @@
 # Novidades
 
+## 2.5.1
+
+- Carteira: o exemplo abria rolado até a linha do tempo; agora abre no topo. A linha do tempo só rola a própria fileira.
+- Menu lateral: não fica mais cortado em tela baixa nem no fim da página. Links `#seção` levam à seção e marcam o item da seção que está na tela.
+- Exemplo com menu que funciona: Início, Números, Agenda, Crises e Gráfico.
+
 ## 2.5.0
 
 - Modo `carteira`: linha do tempo (`MongardeCarteira.linhaTempo`). Pontos clicáveis com ano, variação e nome; embaixo, o detalhe com título, texto, lição, impacto grande, pílulas do que mexeu e barras por ativo. Funciona com as setas do teclado.

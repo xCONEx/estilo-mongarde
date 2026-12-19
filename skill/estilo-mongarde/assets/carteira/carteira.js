@@ -265,7 +265,8 @@
     function abre(i) {
       const e = o.eventos[i];
       bs.forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
-      bs[i].scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: parado ? 'auto' : 'smooth' });
+      const b = bs[i], esq = b.offsetLeft - trilha.offsetLeft, dir = esq + b.offsetWidth;  /* rola só a trilha, nunca a página */
+      if (esq < trilha.scrollLeft || dir > trilha.scrollLeft + trilha.clientWidth) trilha.scrollTo({ left: esq - (trilha.clientWidth - b.offsetWidth) / 2, behavior: parado ? 'auto' : 'smooth' });
       const topo = el('div', 'ct-tempo-topo'), cab = el('div'), placar = el('div', 'ct-tempo-placar');
       cab.append(el('p', 'ct-tempo-quando', [e.quando ?? e.ano, e.tipo].filter(Boolean).join(' · ')), el('h3', 'ct-tempo-titulo', e.titulo ?? e.nome));
       placar.append(el('span', '', o.rotulo ?? 'Impacto'), el('strong', cor(e.pct), pct(e.pct)));
@@ -327,8 +328,30 @@
     caixa.ctLargura = L;
   }
 
+  /* Menu: links "#id" marcam o item da seção que está na tela. */
+  function trilho(nav) {
+    const links = [...nav.querySelectorAll('a[href^="#"]')].filter((a) => a.getAttribute('href').length > 1 && document.querySelector(a.getAttribute('href')));
+    if (!links.length) return;
+    const marca = (a) => links.forEach((x) => (x === a ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')));
+    let trava = 0;  /* depois do clique, o item clicado fica marcado até a rolagem parar */
+    links.forEach((a) => a.addEventListener('click', () => { marca(a); clearTimeout(trava); trava = setTimeout(() => { trava = 0; }, 1500); addEventListener('scrollend', () => { clearTimeout(trava); trava = 0; }, { once: true }); }));
+    const alvos = links.map((a) => document.querySelector(a.getAttribute('href')));
+    const olha = () => {
+      if (trava) return;
+      const fim = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let atual = 0;
+      alvos.forEach((s, i) => { if (s.getBoundingClientRect().top <= Math.min(140, innerHeight * .3)) atual = i; });
+      marca(links[fim ? links.length - 1 : atual]);
+    };
+    let pedido = 0;
+    const pede = () => { cancelAnimationFrame(pedido); pedido = requestAnimationFrame(olha); };
+    addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede); addEventListener('load', pede);
+    setTimeout(pede, 300);
+  }
+
   function liga() {
     tema();
+    document.querySelectorAll('.ct-trilho').forEach(trilho);
     document.querySelectorAll('[data-ct-valor]').forEach(conta);
     document.querySelectorAll('[data-ct-mini]').forEach((e) => mini(e, e.dataset.ctMini, e.dataset.valores.split(',').map(Number), { forte: e.dataset.forte, cor: e.dataset.cor }));
     document.querySelectorAll('.ct-meta[data-v]').forEach((m) => { const i = m.querySelector('i') || m.appendChild(el('i')); m.setAttribute('role', 'img'); m.setAttribute('aria-label', m.dataset.rotulo || `${m.dataset.v}%`); quandoVisivel(m, () => requestAnimationFrame(() => i.style.setProperty('--v', `${Math.min(100, +m.dataset.v)}%`))); });
