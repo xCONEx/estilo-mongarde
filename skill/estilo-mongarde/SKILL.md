@@ -1,6 +1,6 @@
 ---
 name: estilo-mongarde
-description: Aplica o estilo visual de Matheus Mongarde (o do ZapFlow OS) em qualquer interface - painel sóbrio em preto, branco e cinza, cartões muito arredondados, menu lateral flutuante, medidores de vidro com acento coral, temas claro e escuro. Use sempre que pedirem "estilo ZapFlow", "estilo Mongarde", "design do zapflow", "igual ao zapflow", ou um redesign/tela nova de dashboard, CRM, sistema financeiro ou painel administrativo "nesse estilo", mesmo sem citar o nome. Também cobre o modo vitrine, para landing page no estilo do site deidegraca.com.br - bonecos ou robozinhos de pelúcia em 3D andando, mascote e demo jogável - e o modo carteira, para painel de investimentos, finanças ou métricas no estilo do Carteirada - fundo areia e caramelo ou terminal escuro e laranja, números em letra mono, fita de cotações, mini-gráficos, calendário de proventos e simulador.
+description: Aplica o estilo visual de Matheus Mongarde (o do ZapFlow OS) em qualquer interface - painel sóbrio em preto, branco e cinza, cartões muito arredondados, menu lateral flutuante, medidores de vidro com acento coral, temas claro e escuro. Use sempre que pedirem "estilo ZapFlow", "estilo Mongarde", "design do zapflow", "igual ao zapflow", ou um redesign/tela nova de dashboard, CRM, sistema financeiro ou painel administrativo "nesse estilo", mesmo sem citar o nome. Também cobre o modo vitrine, para landing page no estilo do site deidegraca.com.br - bonecos ou robozinhos de pelúcia em 3D andando, mascote e demo jogável - e o modo carteira, para painel de investimentos, finanças ou métricas no estilo do Carteirada - fundo areia e caramelo ou terminal escuro e laranja, números em letra mono, fita de cotações, mini-gráficos, calendário de proventos, simulador e linha do tempo de crises.
 ---
 
 # Estilo Mongarde
@@ -22,7 +22,7 @@ As versões e peças `.vr-*` são acréscimos desta skill, não do design origin
 
 - **Painel** (padrão): sistema, CRM, dashboard. Siga o resto deste arquivo.
 - **Vitrine**: landing page ou página de divulgação, "igual ao deidegraca", bonecos, robozinhos, mascote, demo jogável. Leia `references/vitrine.md` e use só `assets/vitrine/`. Não misture com `styles.css` e `kit.css` na mesma página.
-- **Carteira**: painel de números (investimentos, renda, finanças pessoais, vendas), "igual ao Carteirada", cara de terminal, fita de cotações, calendário de proventos, simulador. Leia `references/carteira.md` e use só `assets/carteira/`. Também não misture com o CSS do painel.
+- **Carteira**: painel de números (investimentos, renda, finanças pessoais, vendas), "igual ao Carteirada", cara de terminal, fita de cotações, calendário de proventos, simulador, linha do tempo de crises. Leia `references/carteira.md` e use só `assets/carteira/`. Também não misture com o CSS do painel.
 
 ## Antes de codar
 

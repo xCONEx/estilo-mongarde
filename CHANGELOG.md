@@ -1,5 +1,10 @@
 # Novidades
 
+## 2.5.0
+
+- Modo `carteira`: linha do tempo (`MongardeCarteira.linhaTempo`). Pontos clicáveis com ano, variação e nome; embaixo, o detalhe com título, texto, lição, impacto grande, pílulas do que mexeu e barras por ativo. Funciona com as setas do teclado.
+- Selo com número nos itens do menu (`.ct-conta`) e variante com item ativo cheio de acento (`.ct-trilho.is-cheio`).
+
 ## 2.4.0
 
 - Modo `carteira`, para painel de investimentos, finanças ou métricas, inspirado no Carteirada, de Matheus Mongarde. Código próprio, sem dependências.

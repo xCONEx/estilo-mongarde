@@ -39,6 +39,8 @@ Casca: `.ct-app` > `nav.ct-trilho` + `main.ct-meio`. Dentro do `main`: `header.c
 | Filtro | `.ct-filtro` com botões `aria-pressed` |
 | Tabela densa | `table.ct-tabela`, números em `td.is-num` |
 | Aviso de demonstração | `p.ct-aviso` |
+| Selo com número no menu | `<span class="ct-conta" aria-label="3 novos">3</span>` dentro do `a` do trilho |
+| Item ativo cheio de acento | `nav.ct-trilho.is-cheio` (o ícone vira pílula cheia) |
 | Cores de estado | `.ct-sobe`, `.ct-desce`, `.ct-acento`, `.ct-apagado` |
 
 ## Peças com JavaScript
@@ -63,13 +65,20 @@ C.neve(caixa, { nome: 'ABCD3', unidade: 'ações', preco: 9.8, sobeAno: 9, rende
 // quedas do ativo perto do índice, crise a crise
 C.quedas(caixa, [{ quando: '2020', nome: 'Parada geral', texto: 'Voltou em 5 meses.', ativo: -31.8, indice: -44.9 }], { ativo: 'ABCD3', indice: 'Índice' });
 
+// linha do tempo: pontos clicáveis (setas do teclado também) e detalhe embaixo
+C.linhaTempo(caixa, { rotulo: 'Sua carteira hoje teria', chipsTitulo: 'O que mexeu', ativosTitulo: 'Seus ativos naquela época',
+  eventos: [{ ano: 2020, nome: 'Parada geral', pct: -18.6, quando: '2020 (março)', tipo: 'Saúde', titulo: 'O mundo fecha as portas', perda: '−R$ 2.540',
+    resumo: 'Uma frase do que houve.', secoes: [{ titulo: 'Por que aconteceu', texto: '...' }], licao: 'O que levar disso.',
+    chips: [{ nome: 'Ouro', pct: 18 }], ativos: [{ cod: 'ABCD3', pct: -31.8 }], nota: 'Fonte ou aviso.' }] });
+//  devolve { abre(i) }; aoEscolher(evento, i) avisa a troca
+
 // velas com média móvel (dados inventados a partir de uma semente)
 C.velas(caixa, { qtd: 70, inicio: 17.2, semente: 11, media: 12, rotulo: 'ABCD3', altura: 280 });
 ```
 
 Utilidades: `C.valor(elemento, 569.34, { prefixo: 'R$ ' })`, `C.mini(elemento, 'barras', [1, 2, 3])`, `C.util.fmt(1234.5)` dá `1.234,50`.
 
-Fora de finanças, as mesmas peças servem: a régua mostra de onde vêm as vendas, o calendário marca entregas, o simulador projeta assinaturas, as quedas comparam meses ruins.
+Fora de finanças, as mesmas peças servem: a régua mostra de onde vêm as vendas, o calendário marca entregas, o simulador projeta assinaturas, as quedas comparam meses ruins, a linha do tempo conta a história de lançamentos ou incidentes.
 
 ## Cuidados
 

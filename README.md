@@ -100,7 +100,9 @@ Inspirado em [deidegraca.com.br](https://deidegraca.com.br), de Matheus Mongarde
 |---|---|
 | ![Modo carteira claro](previews/carteira.png) | ![Modo carteira escuro](previews/carteira-escuro.png) |
 
-Para investimentos, renda, finanças pessoais ou vendas. Fundo areia e caramelo, ou escuro com cara de terminal. Números em letra mono com centavos menores, mini-gráficos que se desenham, fita de cotações, régua de onde vem o total, calendário com marcações, simulador "e se eu tivesse começado?", quedas em crises e velas.
+![Linha do tempo com detalhe](previews/carteira-tempo.png)
+
+Para investimentos, renda, finanças pessoais ou vendas. Fundo areia e caramelo, ou escuro com cara de terminal. Números em letra mono com centavos menores, mini-gráficos que se desenham, fita de cotações, régua de onde vem o total, calendário com marcações, simulador "e se eu tivesse começado?", quedas em crises, linha do tempo com a história de cada crise e velas.
 
 ```
 /estilo-mongarde faz meu painel de investimentos no modo carteira, com a fita, o calendário de proventos e o simulador

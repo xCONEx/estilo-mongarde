@@ -6,6 +6,8 @@ Painel de números com cara de caderno de investimentos: fundo areia, números e
 |---|---|
 | ![Modo carteira claro](../previews/carteira.png) | ![Modo carteira escuro](../previews/carteira-escuro.png) |
 
+![Linha do tempo com detalhe](../previews/carteira-tempo.png)
+
 ## Pedir à IA
 
 [Instale a skill](../README.md#instalar) e, na pasta do seu projeto, peça assim no Claude Code:
@@ -16,7 +18,7 @@ Números do topo: vendido no mês, ticket médio, a receber e meta.
 Quero a régua de onde vêm as vendas e o calendário de entregas.
 ```
 
-No Codex, troque `/estilo-mongarde` por `$estilo-mongarde`. Diga **quais números aparecem no topo e quais peças você quer** (fita, régua, calendário, simulador, quedas, velas, tabela).
+No Codex, troque `/estilo-mongarde` por `$estilo-mongarde`. Diga **quais números aparecem no topo e quais peças você quer** (fita, régua, calendário, simulador, quedas, linha do tempo, velas, tabela).
 
 ## Ver o exemplo
 
@@ -118,6 +120,7 @@ Mantenha verde para o que entra e vermelho para o que cai. Se o acento já for v
 | Calendário | Datas com marcações | `MongardeCarteira.calendario` |
 | Simulador | "E se eu tivesse começado?" | `MongardeCarteira.neve` |
 | Quedas | Comparar meses ou crises | `MongardeCarteira.quedas` |
+| Linha do tempo | Escolher um ano e ler a história com números ao lado | `MongardeCarteira.linhaTempo` |
 | Velas | Preço ao longo do tempo | `MongardeCarteira.velas` |
 | Tabela | Lista com números alinhados | `table.ct-tabela` |
 

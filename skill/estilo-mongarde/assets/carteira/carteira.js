@@ -1,7 +1,7 @@
 /* Comportamento do modo "carteira". Código próprio desta skill (MIT). Sem dependências.
    Liga sozinho: [data-ct-valor] (número que conta), [data-ct-mini] (mini-gráfico), .ct-meta[data-v],
    .ct-segmento (abas), [data-ct-tema] (troca claro e escuro).
-   MongardeCarteira.fita, .regua, .calendario, .neve, .quedas, .velas: veja references/carteira.md. */
+   MongardeCarteira.fita, .regua, .calendario, .neve, .quedas, .linhaTempo, .velas: veja references/carteira.md. */
 (function () {
   const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
@@ -246,6 +246,62 @@
     quandoVisivel(caixa, () => caixa.classList.add('is-anda'));
   }
 
+
+  /* Linha do tempo com detalhe. o: { rotulo: 'Sua carteira hoje teria', eventos: [{ ano, nome, pct, quando, tipo, titulo, resumo,
+       secoes: [{ titulo, texto }], licao, perda: 'R$ 721,13', chips: [{ nome, pct }], chipsTitulo, ativos: [{ cod, pct }], ativosTitulo, nota }] } */
+  function linhaTempo(caixa, o) {
+    caixa.classList.add('ct-tempo');
+    const trilha = el('div', 'ct-tempo-trilha'), detalhe = el('div', 'ct-tempo-detalhe'), bs = [];
+    trilha.setAttribute('role', 'tablist'); trilha.setAttribute('aria-label', o.titulo ?? 'Linha do tempo');
+    detalhe.setAttribute('role', 'tabpanel'); detalhe.id = `ct-tempo-${Math.random().toString(36).slice(2, 8)}`;
+    const cor = (v) => (v > 0 ? 'ct-sobe' : v < 0 ? 'ct-desce' : 'ct-apagado');
+    o.eventos.forEach((e, i) => {
+      const b = botao('ct-marco'); b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', detalhe.id); b.style.setProperty('--i', i);
+      b.append(el('span', 'ct-marco-ano', e.ano), el('i', 'ct-marco-ponto'), el('span', `ct-marco-pct ${cor(e.pct)}`, pct(e.pct)), el('span', 'ct-marco-nome', e.nome));
+      b.addEventListener('click', () => abre(i));
+      b.addEventListener('keydown', (k) => { const d = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: bs.length - 1 - i }[k.key]; if (d != null) { k.preventDefault(); const n = (i + d + bs.length) % bs.length; abre(n); bs[n].focus(); } });
+      bs.push(b); trilha.append(b);
+    });
+    function abre(i) {
+      const e = o.eventos[i];
+      bs.forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+      bs[i].scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: parado ? 'auto' : 'smooth' });
+      const topo = el('div', 'ct-tempo-topo'), cab = el('div'), placar = el('div', 'ct-tempo-placar');
+      cab.append(el('p', 'ct-tempo-quando', [e.quando ?? e.ano, e.tipo].filter(Boolean).join(' · ')), el('h3', 'ct-tempo-titulo', e.titulo ?? e.nome));
+      placar.append(el('span', '', o.rotulo ?? 'Impacto'), el('strong', cor(e.pct), pct(e.pct)));
+      if (e.perda) placar.append(el('em', cor(e.pct), e.perda));
+      topo.append(cab, placar);
+      const texto = el('div', 'ct-tempo-texto');
+      if (e.resumo) texto.append(el('p', 'ct-tempo-resumo', e.resumo));
+      (e.secoes || []).forEach((s) => texto.append(el('h4', '', s.titulo), el('p', '', s.texto)));
+      if (e.licao) { const l = el('p', 'ct-tempo-licao'); l.append(el('b', '', `${o.licao ?? 'Lição'}: `), e.licao); texto.append(l); }
+      const lado = el('div', 'ct-tempo-lado');
+      if (e.chips?.length) { const c = el('div', 'ct-tempo-chips'); e.chips.forEach((x) => c.append(el('span', 'ct-pilula', `${x.nome} ${pct(x.pct, 0)}`))); lado.append(el('h4', '', e.chipsTitulo ?? o.chipsTitulo ?? 'O que mexeu'), c); }
+      if (e.ativos?.length) {
+        const max = Math.max(...e.ativos.map((a) => Math.abs(a.pct)), .1), lista = el('div', 'ct-tempo-ativos');
+        e.ativos.forEach((a, k) => {
+          const linha = el('div', 'ct-tempo-ativo'), barra = el('i');
+          barra.style.setProperty('--v', `${(Math.abs(a.pct) / max) * 100}%`); barra.style.setProperty('--i', k);
+          barra.className = a.pct >= 0 ? 'is-sobe' : 'is-desce';
+          linha.append(el('span', '', a.cod), barra, el('b', cor(a.pct), pct(a.pct)));
+          linha.setAttribute('role', 'img'); linha.setAttribute('aria-label', `${a.cod}: ${pct(a.pct)}`);
+          lista.append(linha);
+        });
+        lado.append(el('h4', '', e.ativosTitulo ?? o.ativosTitulo ?? 'Seus ativos naquela época'), lista);
+      }
+      if (e.nota) lado.append(el('p', 'ct-tempo-nota', e.nota));
+      const corpo = el('div', 'ct-tempo-corpo'); corpo.append(texto, lado);
+      detalhe.replaceChildren(topo, corpo);
+      detalhe.setAttribute('aria-label', e.titulo ?? e.nome);
+      if (!parado) { detalhe.classList.remove('is-anda'); void detalhe.offsetWidth; detalhe.classList.add('is-anda'); }
+      o.aoEscolher?.(e, i);
+    }
+    caixa.replaceChildren(trilha, detalhe);
+    abre(o.inicio ?? 0);
+    if (!parado) quandoVisivel(caixa, () => caixa.classList.add('is-anda'));
+    return { abre };
+  }
+
   /* Velas (candles) inventadas, com média móvel. o: { qtd: 80, inicio: 40, semente: 7, media: 12, rotulo: 'PETR4' } */
   function velas(caixa, o = {}) {
     let s = o.semente ?? 7; const sorte = () => ((s = (s * 16807) % 2147483647) / 2147483647);
@@ -280,5 +336,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', liga); else liga();
 
-  window.MongardeCarteira = { fita, regua, calendario, neve, quedas, velas, mini, valor, conta, util: { el, botao, fmt, pct, parado } };
+  window.MongardeCarteira = { fita, regua, calendario, neve, quedas, linhaTempo, velas, mini, valor, conta, util: { el, botao, fmt, pct, parado } };
 })();
