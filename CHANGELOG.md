@@ -1,5 +1,12 @@
 # Novidades
 
+## 2.4.0
+
+- Modo `carteira`, para painel de investimentos, finanças ou métricas, inspirado no Carteirada, de Matheus Mongarde. Código próprio, sem dependências.
+- Tema claro (areia e caramelo) e escuro (terminal e laranja), trocados por um botão.
+- Peças: trilho flutuante, abas em pílula, fita de cotações, números que contam com centavos menores, mini-gráficos, barra de meta, régua de distribuição, calendário com marcações, simulador de reinvestimento, quedas em crises, velas e tabela densa.
+- Exemplo em `exemplos/carteira.html`, tutorial em `docs/carteira.md` e guia em `references/carteira.md`.
+
 ## 2.3.1
 
 - Vitrine com cara própria: borda de toldo, piso xadrez, barras de progresso, pausa que abre em círculo e outra comemoração do mascote.

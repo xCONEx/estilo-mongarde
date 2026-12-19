@@ -94,6 +94,22 @@ Peça dizendo o que vende, a cor, os bonecos e a demo:
 
 Inspirado em [deidegraca.com.br](https://deidegraca.com.br), de Matheus Mongarde. O código e os bonecos são deste pacote; os personagens do site dele não estão incluídos. Usa [Three.js](https://threejs.org) (MIT), carregado do jsDelivr.
 
+## Carteira: painel de números
+
+| Claro | Escuro |
+|---|---|
+| ![Modo carteira claro](previews/carteira.png) | ![Modo carteira escuro](previews/carteira-escuro.png) |
+
+Para investimentos, renda, finanças pessoais ou vendas. Fundo areia e caramelo, ou escuro com cara de terminal. Números em letra mono com centavos menores, mini-gráficos que se desenham, fita de cotações, régua de onde vem o total, calendário com marcações, simulador "e se eu tivesse começado?", quedas em crises e velas.
+
+```
+/estilo-mongarde faz meu painel de investimentos no modo carteira, com a fita, o calendário de proventos e o simulador
+```
+
+**[Tutorial: como usar a carteira](docs/carteira.md)**, com página pronta para copiar. Exemplo: `exemplos/carteira.html`.
+
+Inspirado no Carteirada, de Matheus Mongarde. Código, marca e dados do exemplo são deste pacote.
+
 ## O que vem
 
 - `skill/estilo-mongarde/assets/original/`: o CSS completo do sistema (claro e escuro).
@@ -103,8 +119,9 @@ Inspirado em [deidegraca.com.br](https://deidegraca.com.br), de Matheus Mongarde
 - `assets/telas/`: imagens das telas originais.
 - Menu lateral que recolhe, gaveta no celular, barra de cima e entrada animada (`assets/casca.js` para quem não usa React).
 - `assets/vitrine/`: modo vitrine (CSS, comportamento, motor dos bonecos e demos extras).
-- `references/`: padrões de composição, modo vitrine, mapa de ícones e índice de classes.
-- `exemplos/`: financeiro, clientes, formulário, componentes, academia, vitrine e peças da vitrine. Abra no navegador; o botão **Tema** alterna claro e escuro. Os dados são fictícios e a fonte vem do Google Fonts.
+- `assets/carteira/`: modo carteira (CSS e comportamento, sem dependências).
+- `references/`: padrões de composição, modos vitrine e carteira, mapa de ícones e índice de classes.
+- `exemplos/`: financeiro, clientes, formulário, componentes, academia, vitrine, peças da vitrine e carteira. Abra no navegador; o botão **Tema** alterna claro e escuro. Os dados são fictícios e a fonte vem do Google Fonts.
 
 O logo e o mascote do ZapFlow não fazem parte do pacote.
 

@@ -1,0 +1,81 @@
+# Modo carteira
+
+Para painel de números: investimentos, finanças pessoais, renda, vendas, métricas. Inspirado no Carteirada, de Matheus Mongarde (claro em areia e caramelo, escuro com cara de terminal). O código daqui é próprio: **não copie telas, textos, marca ou arquivos do produto dele**.
+
+**Inspire-se, não replique.** Escreva títulos e rótulos do produto do usuário, troque o acento pela cor dele e escolha só as peças que o produto usa.
+
+Os exemplos ficam no repositório, fora da pasta da skill: [página completa](https://github.com/xCONEx/estilo-mongarde/blob/main/exemplos/carteira.html) e [tutorial](https://github.com/xCONEx/estilo-mongarde/blob/main/docs/carteira.md).
+
+## O que faz parecer
+
+- **Fundo areia, cartões papel**, um acento caramelo. Verde só para dinheiro que entra ou sobe, vermelho só para queda. No escuro: quase preto, laranja e bordas finas no lugar de sombra.
+- **Três letras com funções fixas:** títulos em Oswald 600 maiúsculo; **todo número** em IBM Plex Mono com `tabular-nums`; texto em Plus Jakarta Sans.
+- **Centavos menores** que o valor (`R$ 569` + `,34` pequeno e apagado).
+- **Cada número tem um mini-gráfico e uma frase** que diz como ler ("cada barra é um mês").
+- **Menu em trilho flutuante**, pílula alta e centrada na altura. Item ativo em caramelo claro.
+- **Seções em pílula** no topo, ativa cheia de caramelo (no escuro, sublinhado laranja).
+- **Fita de cotações** logo abaixo do topo, com indicadores fixos à esquerda.
+- **Raios grandes** no claro (28px), pequenos no escuro (8 a 14px).
+
+## Montar
+
+1. Copie `assets/carteira/carteira.css` e `carteira.js`. Ponha `class="ct"` no `<body>`.
+2. Fontes: Oswald (500, 600), IBM Plex Mono (400, 500) e Plus Jakarta Sans (400 a 700).
+3. Tema: `data-tema="claro"` ou `"escuro"` no `<html>`. Um botão com `data-ct-tema` troca e lembra a escolha.
+4. Não misture com `styles.css`/`kit.css` do modo painel na mesma página.
+
+Casca: `.ct-app` > `nav.ct-trilho` + `main.ct-meio`. Dentro do `main`: `header.ct-topo` (`.ct-titulo`, `.ct-segmento`, `.ct-busca`, `.ct-redondo`), a fita, e `section.ct-cartao` (`.is-claro` para o tom mais claro), com `.ct-cartao-topo`, `.ct-h2` e `.ct-sub`.
+
+## Peças só com HTML
+
+| Peça | Como |
+|---|---|
+| Número que conta ao aparecer | `<span class="ct-kpi-valor" data-ct-valor="569.34" data-prefixo="R$ "></span>` (`data-sufixo`, `data-casas`, `data-inteiro`) |
+| Linha mini | `<span data-ct-mini="linha" data-valores="4,9,3,7"></span>` |
+| Barras mini | `data-ct-mini="barras"` com `data-forte="maior"`, `"ultima"` ou `"ultimas:2"`; `data-cor="sobe"` para verde |
+| Barra de meta | `<span class="ct-meta" data-v="47" data-rotulo="47% da meta"></span>` |
+| Faixa de indicadores | `.ct-kpis` > `.ct-kpi` com `.ct-kpi-nome`, `.ct-kpi-valor`, mini-gráfico e `.ct-kpi-pe` |
+| Abas em pílula | `.ct-segmento` com `role="tablist"` e botões `role="tab"` (`aria-controls` opcional) |
+| Filtro | `.ct-filtro` com botões `aria-pressed` |
+| Tabela densa | `table.ct-tabela`, números em `td.is-num` |
+| Aviso de demonstração | `p.ct-aviso` |
+| Cores de estado | `.ct-sobe`, `.ct-desce`, `.ct-acento`, `.ct-apagado` |
+
+## Peças com JavaScript
+
+```js
+const C = MongardeCarteira;
+
+// fita de cotações que corre e para no mouse
+C.fita(caixa, { fixos: [{ nome: 'Juros', valor: '11,25%' }], ativos: [{ cod: 'ABCD3', preco: 31.4, var: 0.84 }], tempo: 40 });
+
+// régua: cada fatia vira um trecho de tracinhos proporcional
+C.regua(caixa, { titulo: 'De onde vem a sua renda', fatias: [{ nome: 'ABCD3', pct: 38, valor: 'R$ 488,13' }], nota: 'Toque numa fatia.', aoEscolher: (f) => {} });
+
+// calendário do mês com marcações e detalhe do dia
+C.calendario(caixa, { hoje: '2026-12-19', tipos: { com: 'Último dia para ter', paga: 'Dinheiro cai' },
+  fontes: { 'Minha carteira': [{ data: '2026-12-15', cod: 'ABCD3', tipo: 'paga', texto: 'R$ 0,31 por ação' }], 'Todo o mercado': [] } });
+//  com uma fonte só: eventos: [...] no lugar de fontes
+
+// simulador: quanto um valor viraria reinvestindo a renda
+C.neve(caixa, { nome: 'ABCD3', unidade: 'ações', preco: 9.8, sobeAno: 9, rendeAno: 5.5, anos: [5, 10, 15, 20], inicial: 10000, aporte: 0 });
+
+// quedas do ativo perto do índice, crise a crise
+C.quedas(caixa, [{ quando: '2020', nome: 'Parada geral', texto: 'Voltou em 5 meses.', ativo: -31.8, indice: -44.9 }], { ativo: 'ABCD3', indice: 'Índice' });
+
+// velas com média móvel (dados inventados a partir de uma semente)
+C.velas(caixa, { qtd: 70, inicio: 17.2, semente: 11, media: 12, rotulo: 'ABCD3', altura: 280 });
+```
+
+Utilidades: `C.valor(elemento, 569.34, { prefixo: 'R$ ' })`, `C.mini(elemento, 'barras', [1, 2, 3])`, `C.util.fmt(1234.5)` dá `1.234,50`.
+
+Fora de finanças, as mesmas peças servem: a régua mostra de onde vêm as vendas, o calendário marca entregas, o simulador projeta assinaturas, as quedas comparam meses ruins.
+
+## Cuidados
+
+- Dado de exemplo precisa de aviso (`.ct-aviso`). O simulador é conta simples, **não é recomendação de investimento**: diga isso se a página for pública.
+- Com dados reais, passe valores já calculados pelo servidor. As funções só desenham.
+- Em React, chame as funções dentro de `useEffect`, num `ref`. As peças com `data-*` ligam no carregamento: em SPA, chame `C.conta(el)` e `C.mini(el, tipo, valores)` à mão.
+- A fita para com o mouse ou o foco e fica parada com `prefers-reduced-motion`. Números e barras aparecem prontos nesse caso. Não remova isso.
+- Celular: o trilho vira barra fixa embaixo, a faixa de indicadores empilha e a régua rola de lado.
+- Na entrega, informe: inspirado no estilo de Matheus Mongarde (Carteirada).
