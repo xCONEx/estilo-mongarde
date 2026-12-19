@@ -1,5 +1,11 @@
 # Novidades
 
+## 2.6.0
+
+- Carteira: tela de abertura (`.ct-abertura`). Mural de cotações no fundo (`MongardeCarteira.mural`), em linhas que correm em sentidos alternados e somem no centro; selo da marca, chamada grande, placar com números em mono, botão em pílula e letra miúda.
+- Etapas de entrada com `data-ct-passos`: tracinhos no topo, uma tela por vez, voltar e avançar, e escolha única com `.ct-opcoes`.
+- Exemplo em `exemplos/carteira-abertura.html`.
+
 ## 2.5.1
 
 - Carteira: o exemplo abria rolado até a linha do tempo; agora abre no topo. A linha do tempo só rola a própria fileira.

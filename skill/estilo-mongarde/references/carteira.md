@@ -26,6 +26,39 @@ Os exemplos ficam no repositório, fora da pasta da skill: [página completa](ht
 
 Casca: `.ct-app` > `nav.ct-trilho` + `main.ct-meio`. Dentro do `main`: `header.ct-topo` (`.ct-titulo`, `.ct-segmento`, `.ct-busca`, `.ct-redondo`), a fita, e `section.ct-cartao` (`.is-claro` para o tom mais claro), com `.ct-cartao-topo`, `.ct-h2` e `.ct-sub`.
 
+## Abertura: tela de entrada
+
+Para a primeira tela do produto (boas-vindas, cadastro em etapas, tela de login). Fica melhor no escuro: mural de cotações correndo no fundo, sumindo no centro, e o conteúdo no meio.
+
+```html
+<main class="ct-abertura" data-ct-passos>
+  <div class="ct-mural" id="mural"></div>
+  <section class="ct-tela ct-abertura-miolo" data-nome="Boas-vindas">
+    <span class="ct-selo"><svg>…ícone da marca…</svg></span>
+    <h1 class="ct-chamada">Frase curta do produto</h1>
+    <p class="ct-abertura-sub">Uma linha do que ele faz.</p>
+    <div class="ct-placar"><div><b data-ct-valor="18" data-casas="0">18</b><span>anos de histórico</span></div> …</div>
+    <button class="ct-bt is-cheio is-grande" data-ct-proximo>Começar</button>
+    <p class="ct-letrinha">Termos e aviso legal.</p>
+  </section>
+  <section class="ct-tela ct-abertura-miolo" data-nome="Escolha" hidden>
+    <h2 class="ct-chamada">Pergunta</h2>
+    <div class="ct-opcoes" aria-label="…"><button class="ct-opcao" data-valor="a"><b>Opção</b><span>Explicação.</span></button> …</div>
+    <div class="ct-abertura-acoes"><button class="ct-bt" data-ct-voltar>Voltar</button><button class="ct-bt is-cheio is-grande" data-ct-proximo>Continuar</button></div>
+  </section>
+</main>
+```
+
+```js
+C.mural(document.getElementById('mural'), { ativos: [{ cod: 'ABCD3', preco: 31.4, var: 0.84 }, { cod: 'EFGH11' }], linhas: 9, tempo: 90 });
+```
+
+- `.ct-mural`: linhas de cotações em sentidos alternados, cada uma num ritmo, com alguns itens piscando. Some no centro por máscara (`--ct-clareira` muda o tamanho da área limpa). Ativo sem `preco` mostra só o código. É enfeite: fica escondido do leitor de tela e parado com "reduzir movimento".
+- `[data-ct-passos]` liga sozinho: cria os tracinhos de etapa no topo (`.ct-passos`), mostra uma `.ct-tela` por vez e põe o foco no título da nova tela. `data-ct-proximo` e `data-ct-voltar` andam; só dá para pular para etapas já vistas.
+- `.ct-opcoes` vira escolha única (setas do teclado funcionam) e só libera o `data-ct-proximo` da tela depois de escolher. A escolha dispara o evento `ct-escolha` (`e.detail.valor`). Para ir a uma etapa pelo código: `elemento.ctPassos.vai(2)`.
+- Só uma tela? Dispense `data-ct-passos` e os `.ct-tela`: o miolo funciona sozinho.
+- Escreva a chamada do produto do usuário. Números do `.ct-placar` precisam ser verdadeiros ou marcados como exemplo.
+
 ## Peças só com HTML
 
 | Peça | Como |

@@ -102,13 +102,15 @@ Inspirado em [deidegraca.com.br](https://deidegraca.com.br), de Matheus Mongarde
 
 ![Linha do tempo com detalhe](previews/carteira-tempo.png)
 
-Para investimentos, renda, finanças pessoais ou vendas. Fundo areia e caramelo, ou escuro com cara de terminal. Números em letra mono com centavos menores, mini-gráficos que se desenham, fita de cotações, régua de onde vem o total, calendário com marcações, simulador "e se eu tivesse começado?", quedas em crises, linha do tempo com a história de cada crise e velas.
+![Tela de abertura com mural de cotações](previews/carteira-abertura.png)
+
+Para investimentos, renda, finanças pessoais ou vendas. Fundo areia e caramelo, ou escuro com cara de terminal. Números em letra mono com centavos menores, mini-gráficos que se desenham, fita de cotações, régua de onde vem o total, calendário com marcações, simulador "e se eu tivesse começado?", quedas em crises, linha do tempo com a história de cada crise, velas e tela de abertura com mural de cotações e etapas.
 
 ```
 /estilo-mongarde faz meu painel de investimentos no modo carteira, com a fita, o calendário de proventos e o simulador
 ```
 
-**[Tutorial: como usar a carteira](docs/carteira.md)**, com página pronta para copiar. Exemplo: `exemplos/carteira.html`.
+**[Tutorial: como usar a carteira](docs/carteira.md)**, com página pronta para copiar. Exemplos: `exemplos/carteira.html` e `exemplos/carteira-abertura.html`.
 
 Inspirado no Carteirada, de Matheus Mongarde. Código, marca e dados do exemplo são deste pacote.
 

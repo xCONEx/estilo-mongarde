@@ -1,7 +1,8 @@
 /* Comportamento do modo "carteira". Código próprio desta skill (MIT). Sem dependências.
    Liga sozinho: [data-ct-valor] (número que conta), [data-ct-mini] (mini-gráfico), .ct-meta[data-v],
    .ct-segmento (abas), [data-ct-tema] (troca claro e escuro).
-   MongardeCarteira.fita, .regua, .calendario, .neve, .quedas, .linhaTempo, .velas: veja references/carteira.md. */
+   [data-ct-passos] (etapas da abertura).
+   MongardeCarteira.fita, .regua, .calendario, .neve, .quedas, .linhaTempo, .velas, .mural, .passos: veja references/carteira.md. */
 (function () {
   const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
@@ -328,6 +329,73 @@
     caixa.ctLargura = L;
   }
 
+  /* Mural de cotações para o fundo da abertura. Enfeite: fica escondido do leitor de tela.
+     o: { ativos: [{ cod, preco, var }], linhas: 9, tempo: 90 (segundos por volta), semente: 7 } */
+  function mural(caixa, o) {
+    let r = o.semente ?? 7;
+    const sorte = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+    const lista = o.ativos, n = o.linhas || 9;
+    caixa.classList.add('ct-mural'); caixa.setAttribute('aria-hidden', 'true');
+    const linhas = [];
+    for (let l = 0; l < n; l++) {
+      const linha = el('div', 'ct-mural-linha' + (l % 2 ? ' is-volta' : ''));
+      linha.style.setProperty('--ct-tempo', `${Math.round((o.tempo || 90) * (0.75 + sorte() * 0.5))}s`);
+      const meia = [];
+      for (let k = 0; meia.length < Math.max(24, lista.length); k++) meia.push(lista[(k + l * 5) % lista.length]);
+      const itens = meia.map((a) => {
+        const d = el('span', 'ct-mural-item');
+        d.append(el('b', '', a.cod));
+        if (a.preco != null && sorte() < .6) {
+          const sobe = (a.var ?? 0) >= 0;
+          d.append(fmt(a.preco), el('span', sobe ? 'ct-sobe' : 'ct-desce', `${sobe ? '▲' : '▼'} ${pct(a.var ?? 0, 2)}`));
+        }
+        if (sorte() < .3) { d.style.setProperty('--d', `${(-sorte() * 9).toFixed(1)}s`); d.style.setProperty('--p', `${(5 + sorte() * 6).toFixed(1)}s`); } else d.style.animation = 'none';
+        return d;
+      });
+      linha.append(...itens, ...itens.map((d) => d.cloneNode(true)));
+      linhas.push(linha);
+    }
+    caixa.replaceChildren(...linhas);
+  }
+
+  /* Etapas de uma abertura: [data-ct-passos] com filhos .ct-tela. Botões [data-ct-proximo] e [data-ct-voltar] andam;
+     .ct-opcoes com botões .ct-opcao escolhem uma resposta e liberam o [data-ct-proximo] da tela.
+     o: { aoTrocar(i), aoEscolher(valor, tela) }. A escolha também dispara o evento 'ct-escolha' (detail.valor). Devolve { vai(i), atual() }. */
+  function passos(caixa, o = {}) {
+    const telas = [...caixa.querySelectorAll('.ct-tela')];
+    if (!telas.length) return;
+    const nav = caixa.querySelector('.ct-passos') || caixa.insertBefore(el('nav', 'ct-passos'), caixa.firstChild);
+    nav.setAttribute('aria-label', 'Etapas');
+    let atual = 0, longe = 0;
+    const pontos = telas.map((t, i) => { const b = botao('', null, () => vai(i)); b.setAttribute('aria-label', `Etapa ${i + 1} de ${telas.length}${t.dataset.nome ? `: ${t.dataset.nome}` : ''}`); return b; });
+    nav.replaceChildren(...pontos);
+    function vai(i, foca = true) {
+      if (i < 0 || i >= telas.length) return;
+      atual = i; longe = Math.max(longe, i);
+      telas.forEach((t, j) => { t.hidden = j !== i; });
+      pontos.forEach((b, j) => { b.disabled = j > longe; b.classList.toggle('is-feito', j < i); j === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+      if (foca) { const h = telas[i].querySelector('h1, h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+      o.aoTrocar?.(i);
+    }
+    caixa.querySelectorAll('[data-ct-proximo]').forEach((b) => b.addEventListener('click', () => vai(atual + 1)));
+    caixa.querySelectorAll('[data-ct-voltar]').forEach((b) => b.addEventListener('click', () => vai(atual - 1)));
+    telas.forEach((t) => t.querySelectorAll('.ct-opcoes').forEach((g) => {
+      const ops = [...g.querySelectorAll('.ct-opcao')], segue = t.querySelector('[data-ct-proximo]');
+      g.setAttribute('role', 'radiogroup');
+      if (segue) segue.disabled = !ops.some((x) => x.getAttribute('aria-checked') === 'true');
+      const marca = (b) => { ops.forEach((x) => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; }); if (segue) segue.disabled = false; const v = b.dataset.valor ?? b.textContent.trim(); o.aoEscolher?.(v, t); g.dispatchEvent(new CustomEvent('ct-escolha', { bubbles: true, detail: { valor: v, tela: t } })); };
+      ops.forEach((b, i) => {
+        b.type = 'button'; b.setAttribute('role', 'radio');
+        if (!b.hasAttribute('aria-checked')) b.setAttribute('aria-checked', 'false');
+        b.tabIndex = (b.getAttribute('aria-checked') === 'true' || (i === 0 && !ops.some((x) => x.getAttribute('aria-checked') === 'true'))) ? 0 : -1;
+        b.addEventListener('click', () => marca(b));
+        b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const x = ops[(i + d + ops.length) % ops.length]; marca(x); x.focus(); } });
+      });
+    }));
+    vai(Math.max(0, telas.findIndex((t) => !t.hidden)), false);
+    return { vai, atual: () => atual };
+  }
+
   /* Menu: links "#id" marcam o item da seção que está na tela. */
   function trilho(nav) {
     const links = [...nav.querySelectorAll('a[href^="#"]')].filter((a) => a.getAttribute('href').length > 1 && document.querySelector(a.getAttribute('href')));
@@ -356,8 +424,9 @@
     document.querySelectorAll('[data-ct-mini]').forEach((e) => mini(e, e.dataset.ctMini, e.dataset.valores.split(',').map(Number), { forte: e.dataset.forte, cor: e.dataset.cor }));
     document.querySelectorAll('.ct-meta[data-v]').forEach((m) => { const i = m.querySelector('i') || m.appendChild(el('i')); m.setAttribute('role', 'img'); m.setAttribute('aria-label', m.dataset.rotulo || `${m.dataset.v}%`); quandoVisivel(m, () => requestAnimationFrame(() => i.style.setProperty('--v', `${Math.min(100, +m.dataset.v)}%`))); });
     document.querySelectorAll('.ct-segmento').forEach(segmento);
+    document.querySelectorAll('[data-ct-passos]').forEach((c) => { c.ctPassos = passos(c); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', liga); else liga();
 
-  window.MongardeCarteira = { fita, regua, calendario, neve, quedas, linhaTempo, velas, mini, valor, conta, util: { el, botao, fmt, pct, parado } };
+  window.MongardeCarteira = { fita, regua, calendario, neve, quedas, linhaTempo, velas, mural, passos, mini, valor, conta, util: { el, botao, fmt, pct, parado } };
 })();

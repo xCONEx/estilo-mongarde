@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renda Viva · abertura do modo carteira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../skill/estilo-mongarde/assets/carteira/carteira.css">
+  <!-- Abertura do modo carteira, inspirada no Carteirada de Matheus Mongarde. Marca, textos e números inventados. -->
+</head>
+<body class="ct">
+<main class="ct-abertura" data-ct-passos>
+  <div class="ct-mural" id="mural"></div>
+
+  <section class="ct-tela ct-abertura-miolo" data-nome="Boas-vindas">
+    <span class="ct-selo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c3-1 4-9 8-9s4 6 8 4"/><circle cx="12" cy="8" r="1.5" fill="currentColor"/></svg></span>
+    <h1 class="ct-chamada">Tudo o que você investe, num lugar só</h1>
+    <p class="ct-abertura-sub">Some ações, fundos e renda fixa, veja quanto entra por mês e o que cada crise teria feito com o seu dinheiro.</p>
+    <div class="ct-placar">
+      <div><b data-ct-valor="18" data-casas="0">18</b><span>anos de histórico</span></div>
+      <div><b data-ct-valor="2430" data-casas="0">2.430</b><span>ativos para escolher</span></div>
+      <div><b>R$ 0</b><span>para começar</span></div>
+    </div>
+    <button class="ct-bt is-cheio is-grande" data-ct-proximo>Quero ver a minha</button>
+    <p class="ct-letrinha">Seguindo, você aceita os <a href="#">termos</a> e a <a href="#">política de privacidade</a>.<br>Os números são de exemplo. Isto é uma ferramenta de conta, não recomendação de investimento.</p>
+  </section>
+
+  <section class="ct-tela ct-abertura-miolo" data-nome="Como começar" hidden>
+    <h2 class="ct-chamada">Como você quer começar?</h2>
+    <p class="ct-abertura-sub">Dá para trocar depois. Nada sai deste aparelho sem você pedir.</p>
+    <div class="ct-opcoes" aria-label="Forma de começar">
+      <button class="ct-opcao" data-valor="planilha"><b>Trazer uma planilha</b><span>CSV ou Excel com as suas compras.</span></button>
+      <button class="ct-opcao" data-valor="digitar"><b>Digitar na mão</b><span>Bom para quem tem poucos ativos.</span></button>
+      <button class="ct-opcao" data-valor="exemplo"><b>Ver um exemplo</b><span>Uma carteira inventada para explorar.</span></button>
+    </div>
+    <div class="ct-abertura-acoes">
+      <button class="ct-bt" data-ct-voltar>Voltar</button>
+      <button class="ct-bt is-cheio is-grande" data-ct-proximo>Continuar</button>
+    </div>
+  </section>
+
+  <section class="ct-tela ct-abertura-miolo" data-nome="Pronto" hidden>
+    <h2 class="ct-chamada">Tudo pronto</h2>
+    <p class="ct-abertura-sub" id="resumo">A sua carteira abre agora.</p>
+    <div class="ct-abertura-acoes">
+      <button class="ct-bt" data-ct-voltar>Voltar</button>
+      <a class="ct-bt is-cheio is-grande" href="carteira.html">Abrir a carteira</a>
+    </div>
+  </section>
+</main>
+
+<script src="../skill/estilo-mongarde/assets/carteira/carteira.js"></script>
+<script>
+  const C = MongardeCarteira;
+  C.mural(document.getElementById('mural'), {
+    ativos: [
+      { cod: 'FRTA3', preco: 31.40, var: 0.84 }, { cod: 'MOLH4', preco: 12.06, var: -0.42 }, { cod: 'VELA3', preco: 48.15, var: 1.21 },
+      { cod: 'TRIG11', preco: 96.30, var: 0.12 }, { cod: 'CAFE3', preco: 9.82, var: 2.05 }, { cod: 'SOLR3', preco: 22.70, var: -1.10 },
+      { cod: 'PONT11', preco: 104.90, var: 0.33 }, { cod: 'RIOS4' }, { cod: 'LUME3', preco: 17.44, var: 0.61 }, { cod: 'BRSA11' },
+      { cod: 'NAVE3', preco: 6.18, var: -0.27 }, { cod: 'TORR4', preco: 41.02, var: 0.95 }, { cod: 'GRAO3' }, { cod: 'ARCO11', preco: 88.10, var: 0.08 },
+      { cod: 'PEDR3', preco: 14.55, var: 1.37 }, { cod: 'VIAS4' }, { cod: 'MARE3', preco: 27.90, var: -0.58 }, { cod: 'FOLH11' }
+    ]
+  });
+  const resumo = { planilha: 'Arraste a planilha na próxima tela e a carteira se monta sozinha.', digitar: 'Comece pelo ativo que você mais tem. O resto vem aos poucos.', exemplo: 'Abrimos uma carteira inventada. Mexa à vontade, nada é salvo.' };
+  document.addEventListener('ct-escolha', (e) => { document.getElementById('resumo').textContent = resumo[e.detail.valor]; });
+</script>
+</body>
+</html>

@@ -18,11 +18,11 @@ Números do topo: vendido no mês, ticket médio, a receber e meta.
 Quero a régua de onde vêm as vendas e o calendário de entregas.
 ```
 
-No Codex, troque `/estilo-mongarde` por `$estilo-mongarde`. Diga **quais números aparecem no topo e quais peças você quer** (fita, régua, calendário, simulador, quedas, linha do tempo, velas, tabela).
+No Codex, troque `/estilo-mongarde` por `$estilo-mongarde`. Diga **quais números aparecem no topo e quais peças você quer** (fita, régua, calendário, simulador, quedas, linha do tempo, velas, tabela, tela de abertura).
 
 ## Ver o exemplo
 
-Baixe o repositório e abra `exemplos/carteira.html` no navegador. O botão de sol troca claro e escuro.
+Baixe o repositório e abra `exemplos/carteira.html` no navegador. O botão de sol troca claro e escuro. A tela de entrada, com mural de cotações e etapas, está em `exemplos/carteira-abertura.html`.
 
 ## Montar à mão
 
@@ -123,6 +123,7 @@ Mantenha verde para o que entra e vermelho para o que cai. Se o acento já for v
 | Linha do tempo | Escolher um ano e ler a história com números ao lado | `MongardeCarteira.linhaTempo` |
 | Velas | Preço ao longo do tempo | `MongardeCarteira.velas` |
 | Tabela | Lista com números alinhados | `table.ct-tabela` |
+| Abertura | Primeira tela, cadastro em etapas ou login, com mural de cotações no fundo | `.ct-abertura`, `MongardeCarteira.mural` e `data-ct-passos` |
 
 Todas as opções estão em [references/carteira.md](../skill/estilo-mongarde/references/carteira.md); o uso completo, em `exemplos/carteira.html`.
 
@@ -130,7 +131,8 @@ Todas as opções estão em [references/carteira.md](../skill/estilo-mongarde/re
 
 - **Números em zero:** eles contam quando aparecem na tela. Role até eles. Se continuar, confira se `carteira.js` carregou depois do HTML.
 - **Letras diferentes do exemplo:** sem internet, o Google Fonts não carrega e entram as do sistema. Instale as fontes no projeto (`@fontsource/oswald`, `@fontsource/ibm-plex-mono`, `@fontsource-variable/plus-jakarta-sans`).
-- **Fita parada:** o aparelho está com "reduzir movimento" ligado. É proposital.
+- **Fita ou mural parados:** o aparelho está com "reduzir movimento" ligado. É proposital.
+- **Botão "Continuar" apagado na abertura:** ele espera uma escolha em `.ct-opcoes`. Tire o `.ct-opcoes` da tela se não houver pergunta.
 - **Simulador:** é uma conta simples com números de exemplo. Não use como recomendação de investimento.
 
 Inspirado no Carteirada, de Matheus Mongarde. O código é deste pacote: não use a marca, os textos nem as telas do produto dele.
