@@ -22,7 +22,7 @@ No Codex, troque `/estilo-mongarde` por `$estilo-mongarde`. Diga **quais número
 
 ## Ver o exemplo
 
-Baixe o repositório e abra `exemplos/carteira.html` no navegador. O botão de sol troca claro e escuro. A tela de entrada, com mural de cotações e etapas, está em `exemplos/carteira-abertura.html`.
+Baixe o repositório e abra `exemplos/carteira.html` no navegador. O botão de sol troca claro e escuro. A tela de entrada, com mural de cotações e etapas, está em `exemplos/carteira-abertura.html`; o widget, a célula editável, as pendências e o preço na data, em `exemplos/carteira-widget.html`.
 
 ## Montar à mão
 
@@ -123,6 +123,10 @@ Mantenha verde para o que entra e vermelho para o que cai. Se o acento já for v
 | Linha do tempo | Escolher um ano e ler a história com números ao lado | `MongardeCarteira.linhaTempo` |
 | Velas | Preço ao longo do tempo | `MongardeCarteira.velas` |
 | Tabela | Lista com números alinhados | `table.ct-tabela` |
+| Widget | Resumo compacto para botão, bandeja ou lateral | `MongardeCarteira.widget` e `.flutuante` |
+| Célula editável | Completar um dado direto na tabela | `MongardeCarteira.celula` |
+| Pendências | Cobrar dados que faltam numa gaveta lateral | `MongardeCarteira.pendencias` |
+| Preço na data | Sugerir o preço do dia da compra | `MongardeCarteira.precoNaData` |
 | Abertura | Primeira tela, cadastro em etapas ou login, com mural de cotações no fundo | `.ct-abertura`, `MongardeCarteira.mural` e `data-ct-passos` |
 
 Todas as opções estão em [references/carteira.md](../skill/estilo-mongarde/references/carteira.md); o uso completo, em `exemplos/carteira.html`.

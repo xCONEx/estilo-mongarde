@@ -2,7 +2,8 @@
    Liga sozinho: [data-ct-valor] (número que conta), [data-ct-mini] (mini-gráfico), .ct-meta[data-v],
    .ct-segmento (abas), [data-ct-tema] (troca claro e escuro).
    [data-ct-passos] (etapas da abertura).
-   MongardeCarteira.fita, .regua, .calendario, .neve, .quedas, .linhaTempo, .velas, .mural, .passos: veja references/carteira.md. */
+   MongardeCarteira.fita, .regua, .calendario, .neve, .quedas, .linhaTempo, .velas, .mural, .passos, .widget, .flutuante,
+   .celula, .pendencias, .precoNaData: veja references/carteira.md. */
 (function () {
   const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
@@ -396,6 +397,187 @@
     return { vai, atual: () => atual };
   }
 
+  const dinheiro = (v, casas = 2) => `${v < 0 ? '−' : ''}R$ ${fmt(Math.abs(v), casas)}`;
+  const ICONES = {
+    olho: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z M12 9a3 3 0 100 6 3 3 0 000-6z',
+    moeda: 'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7 M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+    agenda: 'M4 6h16v15H4z M4 11h16 M8 3v5 M16 3v5',
+    alvo: 'M12 3a9 9 0 109 9 M12 8a4 4 0 104 4 M12 12l8-8',
+    bolsa: 'M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H3z M3 7l12-3v3 M16 14h2',
+    relogio: 'M12 3a9 9 0 100 18 9 9 0 000-18z M12 7v5l3 2',
+    certo: 'M5 13l4 4L19 7'
+  };
+  const icone = (nome) => { const s = svg('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', class: 'ct-ico' }); s.append(svg('path', { d: ICONES[nome] || ICONES.certo })); return s; };
+
+  /* Widget: resumo compacto, para abrir de um botão, da bandeja de um app ou deixar num canto da tela. Só desenha o que vier em o.
+     o: { indicadores: [{ nome, texto, var }], ligado, desde: 'hoje às 12:00', saudacao, total, variacao: { pct, valor }, serie: [..],
+          atalhos: [{ nome, icone, href, aoClicar }], destaque: { valor, rotulo, cod }, lista: { titulo, total, itens: [{ cod, texto, valor }] },
+          medidor: { titulo, valor, min, max, pisoNome, tetoNome, frase }, cartoes: [{ icone, titulo, valor, sobe, texto, barras, itens: [{ cod, pct }] }],
+          rodape, aoLigar(ligado) }. Devolve { esconder(bool), ligar(bool) }. */
+  function widget(caixa, o) {
+    let oculto = localStorage.getItem('ct-oculto') === '1';
+    const segredos = [];
+    /* registra um trecho com dinheiro, para o olho esconder */
+    const segredo = (e, texto) => { segredos.push([e, texto]); e.textContent = texto; return e; };
+    const junta = (classe, ...filhos) => { const d = el('div', classe); d.append(...filhos.filter((f) => f != null)); return d; };
+    caixa.classList.add('ct-widget');
+
+    let ligado = o.ligado !== false;
+    const chave = botao('ct-chave', null, () => ligar(!ligado));
+    chave.setAttribute('role', 'switch'); chave.setAttribute('aria-label', 'Atualização automática'); chave.append(el('i'));
+    const chaveNome = el('span');
+    const indicadores = (o.indicadores || []).map((i) => { const s = el('span', 'ct-mono', `${i.nome} `); s.append(el('b', i.var == null ? '' : i.var >= 0 ? 'ct-sobe' : 'ct-desce', i.texto ?? pct(i.var, 2))); return s; });
+    const cabeca = junta('ct-w-cabeca', ...indicadores, junta('ct-w-liga', chaveNome, chave));
+    const aviso = el('p', 'ct-w-aviso', `Desligado. Números de ${o.desde || 'antes'}.`); aviso.setAttribute('role', 'status');
+
+    const olho = botao('ct-w-olho', null, () => esconder(!oculto)); olho.append(icone('olho'));
+    const total = el('strong', 'ct-w-total');
+    const heroi = junta('ct-w-heroi', junta('ct-w-ola', o.saudacao ? el('span', '', o.saudacao) : null, olho), total);
+    if (o.variacao) {
+      const sobe = o.variacao.pct >= 0, p = el('span', `ct-w-pilula ${sobe ? 'ct-sobe' : 'ct-desce'}`, `${sobe ? '↗' : '↘'} ${pct(o.variacao.pct, 2)} hoje`);
+      if (o.variacao.valor != null) p.append(' · ', segredo(el('span'), `${sobe ? '+' : ''}${dinheiro(o.variacao.valor)}`));
+      heroi.append(p);
+    }
+    if (o.serie) { const g = el('div', 'ct-w-serie'); mini(g, 'linha', o.serie); heroi.append(g); }
+
+    const blocos = [cabeca, aviso, heroi];
+    if (o.atalhos) blocos.push(junta('ct-w-atalhos', ...o.atalhos.map((a) => {
+      const b = a.href ? el('a', 'ct-bt') : botao('ct-bt');
+      if (a.href) b.href = a.href;
+      if (a.aoClicar) b.addEventListener('click', a.aoClicar);
+      b.append(icone(a.icone), a.nome); return b;
+    })));
+    if (o.destaque) blocos.push(junta('ct-w-destaque', icone('moeda'), el('span', 'ct-w-cod', o.destaque.cod), segredo(el('strong'), dinheiro(o.destaque.valor)), el('span', 'ct-w-rotulo', o.destaque.rotulo)));
+    if (o.lista) {
+      const ul = el('ul');
+      o.lista.itens.forEach((i) => { const li = el('li'); li.append(el('span', 'ct-w-selo', i.cod.slice(0, 2)), el('b', 'ct-mono', i.cod), el('span', 'ct-apagado', i.texto), segredo(el('span', 'ct-mono'), dinheiro(i.valor))); ul.append(li); });
+      blocos.push(junta('ct-w-bloco ct-w-lista', junta('ct-w-topo', icone('agenda'), o.lista.total != null ? segredo(el('span', 'ct-w-pilula'), `${dinheiro(o.lista.total)} a receber`) : null), el('h3', '', o.lista.titulo), ul));
+    }
+    if (o.medidor) {
+      const m = o.medidor, pos = Math.max(0, Math.min(100, (m.valor - m.min) / (m.max - m.min || 1) * 100));
+      const escala = junta('ct-w-escala', el('i')); escala.style.setProperty('--p', `${pos}%`);
+      blocos.push(junta('ct-w-bloco', junta('ct-w-topo', el('span', '', m.titulo), el('strong', '', `${fmt(m.valor)}%`)), escala,
+        junta('ct-w-marcas ct-mono', el('span', '', `${m.pisoNome} ${fmt(m.min)}%`), el('b', '', m.frase ?? ''), el('span', '', `${m.tetoNome} ${fmt(m.max)}%`))));
+    }
+    if (o.cartoes) blocos.push(junta('ct-w-grade', ...o.cartoes.map((c) => {
+      const d = junta('ct-w-bloco', icone(c.icone));
+      if (c.titulo) d.append(el('h3', '', c.titulo));
+      if (c.valor != null) d.append(typeof c.valor === 'number' ? segredo(el('strong'), dinheiro(c.valor, 0)) : el('strong', c.sobe == null ? '' : c.sobe ? 'ct-sobe' : 'ct-desce', c.valor));
+      if (c.texto) d.append(el('span', 'ct-apagado', c.texto));
+      if (c.barras) { const g = el('div', 'ct-w-barras'); mini(g, 'barras', c.barras, { forte: 'ultima' }); d.append(g); }
+      (c.itens || []).forEach((i) => d.append(junta('ct-w-par ct-mono', el('b', '', i.cod), el('span', i.pct >= 0 ? 'ct-sobe' : 'ct-desce', pct(i.pct, 2)))));
+      return d;
+    })));
+    if (o.rodape) blocos.push(el('div', 'ct-w-rodape ct-mono', o.rodape));
+    caixa.replaceChildren(...blocos);
+
+    function esconder(sim) {
+      oculto = sim; localStorage.setItem('ct-oculto', sim ? '1' : '0');
+      olho.setAttribute('aria-pressed', sim); olho.setAttribute('aria-label', sim ? 'Mostrar valores' : 'Esconder valores');
+      segredos.forEach(([e, t]) => { e.textContent = sim ? t.replace(/R\$ [\d.,]+/, 'R$ ••••') : t; });
+      if (sim) total.textContent = 'R$ ••••••'; else valor(total, o.total, { prefixo: 'R$ ', inteiro: true });
+    }
+    function ligar(sim, avisa = true) {
+      ligado = sim; chave.setAttribute('aria-checked', sim); chaveNome.textContent = sim ? 'Ligado' : 'Desligado';
+      aviso.hidden = sim; caixa.classList.toggle('is-desligado', !sim);
+      if (avisa) o.aoLigar?.(sim);
+    }
+    /* dois widgets na mesma página escondem juntos */
+    document.addEventListener('ct-oculto', (e) => { if (e.detail !== oculto) esconder(e.detail); });
+    olho.addEventListener('click', () => document.dispatchEvent(new CustomEvent('ct-oculto', { detail: oculto })));
+    esconder(oculto); ligar(ligado, false);
+    return { esconder, ligar };
+  }
+
+  /* Botão que abre um painel flutuante (o widget). Fecha com Esc ou clique fora. */
+  function flutuante(abridor, painel) {
+    painel.hidden = true; abridor.setAttribute('aria-expanded', 'false'); abridor.setAttribute('aria-haspopup', 'dialog');
+    painel.setAttribute('role', 'dialog'); if (!painel.hasAttribute('aria-label')) painel.setAttribute('aria-label', 'Resumo');
+    const muda = (abre) => { painel.hidden = !abre; abridor.setAttribute('aria-expanded', abre); };
+    abridor.addEventListener('click', () => muda(painel.hidden));
+    document.addEventListener('pointerdown', (e) => { if (!painel.hidden && !painel.contains(e.target) && !abridor.contains(e.target)) muda(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !painel.hidden) { muda(false); abridor.focus(); } });
+    return { abre: () => muda(true), fecha: () => muda(false) };
+  }
+
+  /* Célula que se edita no lugar (ex.: corretora numa tabela). Vazia mostra "informar".
+     o: { valor, rotulo, sugestoes: [..], salvar(novo) }. salvar pode devolver Promise; se rejeitar, volta o valor antigo. */
+  let ids = 0;
+  function celula(td, o) {
+    let atual = o.valor ?? '';
+    const mostra = (foca) => {
+      const b = botao('ct-celula-bt' + (atual ? '' : ' is-vazia'), atual || 'informar', edita);
+      b.setAttribute('aria-label', `${o.rotulo}: ${atual || 'informar'}`); td.replaceChildren(b); if (foca) b.focus();
+    };
+    function edita() {
+      const i = el('input', 'ct-celula-campo'); i.value = atual; i.setAttribute('aria-label', o.rotulo);
+      td.replaceChildren(i);
+      if (o.sugestoes) { const l = el('datalist'); l.id = `ct-lista-${++ids}`; o.sugestoes.forEach((s) => { const x = el('option'); x.value = s; l.append(x); }); i.setAttribute('list', l.id); td.append(l); }
+      i.focus(); i.select();
+      let feito = false;
+      const fim = async (guarda, foca) => {
+        if (feito) return; feito = true;
+        const novo = i.value.trim(), antigo = atual;
+        if (!guarda || novo === antigo) return mostra(foca);
+        atual = novo; mostra(foca);
+        try { await o.salvar?.(novo); } catch { atual = antigo; mostra(); }
+      };
+      i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); fim(true, true); } if (e.key === 'Escape') { e.stopPropagation(); fim(false, true); } });
+      i.addEventListener('blur', () => fim(true));
+    }
+    mostra();
+  }
+
+  /* Cartão que cobra um dado que falta e abre uma gaveta lateral com um campo por item.
+     o: { titulo, texto, botao, itens: [{ cod, texto }], campo: 'date'|'text'|'number', salvar({ cod: valor }) }. */
+  function pendencias(caixa, o) {
+    let itens = [...o.itens];
+    const d = el('dialog', 'ct-gaveta'), form = el('form'), t = el('h2', 'ct-h2', o.titulo);
+    t.id = `ct-gaveta-${++ids}`; d.setAttribute('aria-labelledby', t.id);
+    d.append(form); (caixa.closest('.ct') || document.body).append(d);
+    const pinta = () => {
+      caixa.hidden = !itens.length; if (!itens.length) return;
+      const txt = el('div'); txt.append(el('h3', '', `${o.titulo} (${itens.length})`), el('p', 'ct-apagado', o.texto));
+      caixa.classList.add('ct-pendencia'); caixa.replaceChildren(txt, botao('ct-bt is-cheio', o.botao || 'Informar', abre));
+    };
+    function abre() {
+      form.replaceChildren(t, el('p', 'ct-sub', o.texto), ...itens.map((i) => {
+        const l = el('label', 'ct-gaveta-item'), c = el('input'); c.type = o.campo || 'date'; c.name = i.cod;
+        const n = el('span'); n.append(el('b', 'ct-mono', i.cod), el('small', 'ct-apagado', i.texto ?? ''));
+        l.append(n, c); return l;
+      }));
+      const pe = el('div', 'ct-abertura-acoes'), ok = el('button', 'ct-bt is-cheio', 'Salvar'); ok.type = 'submit';
+      pe.append(botao('ct-bt', 'Depois', () => d.close()), ok); form.append(pe); d.showModal();
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const dados = Object.fromEntries([...new FormData(form)].filter(([, v]) => v));
+      try { await o.salvar?.(dados); } catch { return; }
+      itens = itens.filter((i) => !(i.cod in dados)); d.close(); pinta();
+    });
+    pinta();
+    return { abre };
+  }
+
+  /* Ao escolher o ativo e a data, sugere o preço daquele dia sem apagar o que a pessoa digitou.
+     o: { ativo: input, data: input, preco: input, dica: elemento, buscar(ativo, 'AAAA-MM-DD') => número, ou null se não houver }. */
+  function precoNaData(o) {
+    const padrao = o.dica.textContent; let auto = '', vez = 0;
+    o.dica.setAttribute('aria-live', 'polite');
+    async function sugere() {
+      const n = ++vez, cod = o.ativo.value.trim().toUpperCase(), dia = o.data.value;
+      let p = null;
+      if (cod && dia) try { p = await o.buscar(cod, dia); } catch { p = null; }
+      if (n !== vez) return;
+      if (auto && o.preco.value === auto) o.preco.value = '';
+      auto = '';
+      if (p == null) { o.dica.textContent = padrao; return; }
+      if (!o.preco.value) { auto = p.toFixed(2); o.preco.value = auto; }
+      o.dica.textContent = `${cod} fechou a ${dinheiro(p)} em ${dia.split('-').reverse().join('/')}. Pagou outro valor? Troque o preço.`;
+    }
+    o.ativo.addEventListener('change', sugere); o.data.addEventListener('change', sugere);
+  }
+
   /* Menu: links "#id" marcam o item da seção que está na tela. */
   function trilho(nav) {
     const links = [...nav.querySelectorAll('a[href^="#"]')].filter((a) => a.getAttribute('href').length > 1 && document.querySelector(a.getAttribute('href')));
@@ -428,5 +610,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', liga); else liga();
 
-  window.MongardeCarteira = { fita, regua, calendario, neve, quedas, linhaTempo, velas, mural, passos, mini, valor, conta, util: { el, botao, fmt, pct, parado } };
+  window.MongardeCarteira = { fita, regua, calendario, neve, quedas, linhaTempo, velas, mural, passos, widget, flutuante, celula, pendencias, precoNaData, mini, valor, conta, util: { el, botao, fmt, pct, parado } };
 })();

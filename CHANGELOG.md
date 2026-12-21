@@ -1,5 +1,11 @@
 # Novidades
 
+## 2.7.0
+
+- Carteira: widget de resumo (`MongardeCarteira.widget`), com interruptor, total que se esconde pelo olho, destaque, lista do que vem, escala de renda contra inflação e juros e cartõezinhos. `flutuante` abre como painel a partir de um botão.
+- Célula editável na tabela (`celula`), cartão de dados faltando com gaveta lateral (`pendencias`) e preço sugerido pela data da compra (`precoNaData`).
+- Exemplo em `exemplos/carteira-widget.html`.
+
 ## 2.6.0
 
 - Carteira: tela de abertura (`.ct-abertura`). Mural de cotações no fundo (`MongardeCarteira.mural`), em linhas que correm em sentidos alternados e somem no centro; selo da marca, chamada grande, placar com números em mono, botão em pílula e letra miúda.

@@ -59,6 +59,44 @@ C.mural(document.getElementById('mural'), { ativos: [{ cod: 'ABCD3', preco: 31.4
 - Só uma tela? Dispense `data-ct-passos` e os `.ct-tela`: o miolo funciona sozinho.
 - Escreva a chamada do produto do usuário. Números do `.ct-placar` precisam ser verdadeiros ou marcados como exemplo.
 
+## Widget: resumo compacto
+
+Painel estreito com o essencial: interruptor, total com olho para esconder valores, variação do dia, linha, atalhos, destaque do que entrou, lista do que vem, escala comparando a renda com inflação e juros, e quatro cartõezinhos. Serve para abrir de um botão no topo, para a janela de um app de bandeja ou barra de menus (Electron, Tauri) ou para ficar fixo ao lado. Não é widget nativo do sistema: é HTML.
+
+```js
+C.widget(caixa, { total: 48230.75, saudacao: 'Boa tarde', variacao: { pct: 0.42, valor: 201.3 }, serie: [41, 43, 42, 46],
+  indicadores: [{ nome: 'Índice', var: 0.18 }], ligado: true, desde: 'hoje às 12:00', aoLigar: (sim) => {},
+  atalhos: [{ nome: 'Proventos', icone: 'moeda', href: '#proventos' }],
+  destaque: { valor: 86.4, rotulo: 'entrou na sua conta hoje', cod: 'ABCD3' },
+  lista: { titulo: 'A caminho', total: 312.1, itens: [{ cod: 'ABCD3', texto: 'Dividendo · em 2 dias', valor: 148 }] },
+  medidor: { titulo: 'Renda ao ano', valor: 6.8, min: 4.1, max: 11.5, pisoNome: 'Inflação', tetoNome: 'Juros', frase: 'acima da inflação' },
+  cartoes: [{ icone: 'alvo', valor: 310, texto: 'de renda por mês', barras: [3, 2, 7, 4] }, { icone: 'certo', titulo: 'Imposto', texto: 'nada a pagar' }],
+  rodape: 'atualizado 12:00' });
+
+// abrir de um botão: ponha o botão e a caixa dentro de um .ct-w-ancora
+C.flutuante(botao, caixa);   // fecha com Esc ou clique fora
+```
+
+- Só aparece o que você passar. Ícones: `olho`, `moeda`, `agenda`, `alvo`, `bolsa`, `relogio`, `certo`.
+- `valor` numérico num cartão é dinheiro e some com o olho; texto (`'+4,90%'`) fica, com `sobe: true|false` para a cor.
+- O olho só esconde da vista (ombro, gravação de tela). Os dados continuam na página.
+
+## Célula editável, pendências e preço na data
+
+```js
+// célula da tabela que vira campo; vazia mostra "informar". Enter salva, Esc cancela
+C.celula(td, { valor: '', rotulo: 'Corretora', sugestoes: ['Corretora A'], salvar: async (v) => { /* rejeite para desfazer */ } });
+
+// cartão "faltam dados" + gaveta lateral com um campo por item; some quando tudo for preenchido
+C.pendencias(caixa, { titulo: 'Faltam datas', texto: 'Por que isso importa.', botao: 'Informar datas',
+  itens: [{ cod: 'ABCD3', texto: '30 ações' }], campo: 'date', salvar: async (dados) => {} });
+
+// ao escolher ativo e data, preenche o preço daquele dia (não apaga o que a pessoa digitou)
+C.precoNaData({ ativo, data, preco, dica, buscar: async (cod, dia) => null });
+```
+
+`buscar` vem do seu servidor: devolva o número ou `null`. A skill não traz cotações.
+
 ## Peças só com HTML
 
 | Peça | Como |
