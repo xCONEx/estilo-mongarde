@@ -52,6 +52,25 @@
     painel.prepend(d);
   }
 
+  // Borda de cada camada de terra, em onda.
+  const ONDAS = ['M0 12V7c40-9 78-6 118-1s92 5 134-4v10Z', 'M0 12V4c52 7 86 7 128 1s88-7 124 2v5Z', 'M0 12V8c34-2 62-9 104-7s74 10 148 1v10Z'];
+  function ondas(menu) {
+    menu.querySelectorAll('.gp-camada:not(:first-of-type), .gp-pe').forEach((c, i) => {
+      if (c.querySelector(':scope > .gp-onda')) return;
+      c.insertAdjacentHTML('afterbegin', `<svg class="gp-onda" viewBox="0 0 252 12" preserveAspectRatio="none" aria-hidden="true"><path d="${ONDAS[i % ONDAS.length]}"/></svg>`);
+    });
+  }
+
+  // Módulo fechado mostra a soma dos avisos de dentro.
+  function avisos(menu) {
+    menu.querySelectorAll('.gp-item[aria-expanded]').forEach((botao) => {
+      const total = [...botao.nextElementSibling.querySelectorAll('b')].reduce((n, b) => n + (parseInt(b.textContent, 10) || 0), 0);
+      if (total && !botao.querySelector('b')) botao.insertAdjacentHTML('beforeend', `<b>${total}</b>`);
+    });
+  }
+
+  const BATEIA = '<svg viewBox="0 0 28 28"><path fill="#596079" d="M2 12h24c-2 8-7 11-12 11S4 20 2 12Z"/><ellipse fill="#f3bd45" cx="14" cy="12" rx="12" ry="3.6"/><path fill="#ffe7a8" d="m9 11 3-2 3 2-3 1.4Zm8 1 2-1.6 2.4 1.4-2 1.2Z"/></svg>';
+
   // O marcador desce pela escada até o item da tela aberta.
   function marcador(menu) {
     const m = menu.querySelector('.gp-marcador');
@@ -59,7 +78,13 @@
     const camadas = menu.querySelector('.gp-camadas');
     if (!m || !item || !camadas) return;
     const y = item.getBoundingClientRect().top - camadas.getBoundingClientRect().top + (item.offsetHeight - 26) / 2;
-    m.style.translate = `0 ${Math.round(y)}px`;
+    const para = `0px ${Math.round(y)}px`;
+    if (m.style.translate && m.style.translate !== para) {
+      m.classList.remove('is-andando');
+      void m.offsetWidth;
+      m.classList.add('is-andando');
+    }
+    m.style.translate = para;
   }
 
   function iniciar(opcoes = {}) {
@@ -69,17 +94,25 @@
     if (salvo) raiz.dataset.tema = salvo;
     if (guarda.ler('gp-menu') === 'recolhido') raiz.dataset.menu = 'recolhido';
     if (painel && opcoes.fundo !== false) fundo(painel);
+    if (menu) {
+      ondas(menu);
+      avisos(menu);
+      const m = menu.querySelector('.gp-marcador');
+      if (m && !m.childElementCount) m.innerHTML = BATEIA;
+      setTimeout(() => marcador(menu), 320);
+    }
 
     const telas = [...document.querySelectorAll('.gp-tela')];
     const abrir = () => {
       if (!telas.length) return;
       const alvo = telas.find((t) => '#' + t.id === location.hash) || telas[0];
       telas.forEach((t) => (t.hidden = t !== alvo));
-      menu?.querySelectorAll('a.gp-item').forEach((a) => {
+      menu?.querySelectorAll('a.gp-item:not(.gp-conex)').forEach((a) => {
         const aqui = a.getAttribute('href') === '#' + alvo.id;
         if (aqui) a.setAttribute('aria-current', 'page');
         else a.removeAttribute('aria-current');
-        if (aqui) a.closest('.gp-ramo')?.previousElementSibling.setAttribute('aria-expanded', 'true');
+        const ramo = aqui && a.closest('.gp-ramo');
+        if (ramo) menu.querySelectorAll('.gp-item[aria-expanded]').forEach((b) => b.setAttribute('aria-expanded', String(b === ramo.previousElementSibling)));
       });
       const titulo = document.querySelector('[data-gp-titulo]');
       if (titulo) titulo.textContent = alvo.dataset.nome || '';
@@ -91,7 +124,8 @@
     document.addEventListener('click', (e) => {
       const modulo = e.target.closest('.gp-item[aria-expanded]');
       if (modulo) {
-        modulo.setAttribute('aria-expanded', String(modulo.getAttribute('aria-expanded') !== 'true'));
+        const abrindo = modulo.getAttribute('aria-expanded') !== 'true';
+        menu.querySelectorAll('.gp-item[aria-expanded]').forEach((b) => b.setAttribute('aria-expanded', String(b === modulo && abrindo)));
         setTimeout(() => marcador(menu), 320);
       }
       if (e.target.closest('[data-gp-tema]')) {

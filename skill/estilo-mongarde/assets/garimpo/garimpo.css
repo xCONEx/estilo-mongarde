@@ -105,14 +105,26 @@
 .gp-item[aria-expanded] { color: var(--tinta); font-weight: 600; }
 .gp-item[aria-expanded]::after { content: ""; margin-left: auto; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -2px; opacity: .6; }
 .gp-item[aria-expanded="true"]::after { rotate: 225deg; translate: 0 2px; }
-.gp-item[aria-expanded] b + span { display: none; }
-.gp-item[aria-expanded] b ~ * { margin-left: 8px; }
-.gp-item[aria-expanded]:has(b)::after { margin-left: 4px; }
+.gp-item[aria-expanded="false"]:has(b)::after { margin-left: 6px; }
+.gp-item[aria-expanded="true"] b { display: none; }
 .gp-ramo { display: grid; grid-template-rows: 0fr; }
 .gp-ramo > div { min-height: 0; overflow: hidden; }
 .gp-item[aria-expanded="true"] + .gp-ramo { grid-template-rows: 1fr; }
-.gp-marcador { position: absolute; z-index: 2; right: 8px; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--ouro-tinta); color: var(--ouro); pointer-events: none; }
-.gp-pe { position: relative; isolation: isolate; flex: none; padding: 8px 10px 12px; background: var(--rocha); color: #fbf4e9; }
+.gp-marcador { position: absolute; z-index: 2; right: 7px; top: 0; width: 28px; height: 28px; pointer-events: none; }
+.gp-marcador svg { display: block; width: 100%; height: 100%; transform-origin: 50% 90%; }
+.gp-onda { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 11px; fill: var(--cor); pointer-events: none; }
+.gp-foco { display: flex; align-items: center; gap: 9px; margin: 0 10px 8px; padding: 6px 10px 6px 4px; border-radius: 14px; white-space: nowrap; color: var(--tinta); }
+.gp-foco:hover { background: var(--trilho); }
+.gp-foco > i { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--ouro); color: var(--ouro-tinta); font-style: normal; }
+.gp-foco > span { min-width: 0; overflow: hidden; line-height: 1.3; }
+.gp-foco :is(small, strong) { display: block; overflow: hidden; text-overflow: ellipsis; }
+.gp-foco small { font-size: 13px; color: var(--tinta-3); }
+.gp-foco strong { font-size: 14.5px; font-weight: 600; }
+.gp-conex { margin-bottom: 6px; }
+.gp-luzes { display: flex; gap: 5px; margin-left: auto; }
+.gp-luzes s { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .3); }
+.gp-luzes s.is-on { background: #6ee7a4; }
+.gp-pe { --cor: var(--rocha); position: relative; isolation: isolate; flex: none; padding: 8px 10px 12px; background: var(--rocha); color: #fbf4e9; }
 .gp-pe::before { --hachura: var(--h-ouro); background: var(--ouro); opacity: .2; }
 .gp-eu { display: flex; align-items: center; gap: 8px; line-height: 1.25; white-space: nowrap; }
 .gp-eu > i { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--ouro); color: var(--ouro-tinta); font-style: normal; font-weight: 600; }
@@ -123,7 +135,7 @@
   :root[data-menu="recolhido"] .gp { --menu: var(--fino); }
   :root[data-menu="recolhido"] .gp-menu { width: 252px; -webkit-clip-path: inset(0 calc(252px - var(--fino)) 0 0 round 0 22px 22px 0); clip-path: inset(0 calc(252px - var(--fino)) 0 0 round 0 22px 22px 0); }
   :root[data-menu="recolhido"] .gp-menu:hover, :root[data-menu="recolhido"] .gp-menu:has(:focus-visible) { -webkit-clip-path: inset(0 0 0 0 round 0 26px 26px 0); clip-path: inset(0 0 0 0 round 0 26px 26px 0); }
-  :root[data-menu="recolhido"] .gp-menu:not(:hover, :has(:focus-visible)) :is(.gp-nome, .gp-fixar, .gp-marcador, .gp-item b, .gp-item::after) { opacity: 0; }
+  :root[data-menu="recolhido"] .gp-menu:not(:hover, :has(:focus-visible)) :is(.gp-nome, .gp-fixar, .gp-marcador, .gp-luzes, .gp-item b, .gp-item::after) { opacity: 0; }
 }
 
 /* ---------- Página ---------- */
@@ -195,7 +207,7 @@
 
 @media (max-width: 1023px) {
   .gp-menu { inset: auto 0 0 0; z-index: 30; width: auto; flex-direction: row; overflow: auto hidden; border-radius: 0; -webkit-clip-path: none; clip-path: none; background: var(--c1, light-dark(#f3e3c3, #2a2343)); }
-  .gp-menu :is(.gp-marca, .gp-pe, .gp-marcador), .gp-camadas::after { display: none; }
+  .gp-menu :is(.gp-marca, .gp-foco, .gp-onda, .gp-pe, .gp-marcador), .gp-camadas::after { display: none; }
   .gp-camadas { flex-direction: row; }
   .gp-menu .gp-camada { display: flex; flex: none; padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); background: none; }
   .gp-menu .gp-item[aria-expanded] { display: none; }
@@ -225,8 +237,22 @@
   .gp-tela > :nth-child(n + 4) { animation-delay: 180ms; }
   .gp-menu { transition: clip-path .34s cubic-bezier(.3, .8, .25, 1); }
   .gp-ramo { transition: grid-template-rows .3s cubic-bezier(.3, .8, .25, 1); }
-  .gp-marcador { transition: translate .42s cubic-bezier(.3, .9, .3, 1); }
+  .gp-marcador { position: absolute; z-index: 2; right: 7px; top: 0; width: 28px; height: 28px; pointer-events: none; }
+.gp-marcador svg { display: block; width: 100%; height: 100%; transform-origin: 50% 90%; }
+.gp-onda { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 11px; fill: var(--cor); pointer-events: none; }
+.gp-foco { display: flex; align-items: center; gap: 9px; margin: 0 10px 8px; padding: 6px 10px 6px 4px; border-radius: 14px; white-space: nowrap; color: var(--tinta); }
+.gp-foco:hover { background: var(--trilho); }
+.gp-foco > i { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--ouro); color: var(--ouro-tinta); font-style: normal; }
+.gp-foco > span { min-width: 0; overflow: hidden; line-height: 1.3; }
+.gp-foco :is(small, strong) { display: block; overflow: hidden; text-overflow: ellipsis; }
+.gp-foco small { font-size: 13px; color: var(--tinta-3); }
+.gp-foco strong { font-size: 14.5px; font-weight: 600; }
+.gp-conex { margin-bottom: 6px; }
+.gp-luzes { display: flex; gap: 5px; margin-left: auto; }
+.gp-luzes s { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .3); }
+.gp-luzes s.is-on { background: #6ee7a4; }
 }
+@keyframes gp-bateia { 25% { rotate: -22deg; } 55% { rotate: 16deg; } 80% { rotate: -7deg; } }
 @keyframes gp-entra { from { opacity: 0; translate: 0 12px; } }
 @media (prefers-reduced-transparency: reduce) { .gp { --vidro: light-dark(#fff, #1d2145); } }
 /* A troca de tela pelo # não pula até a seção. */

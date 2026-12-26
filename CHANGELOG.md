@@ -1,5 +1,9 @@
 # Novidades
 
+## 2.8.1
+
+- Modo `garimpo`, menu: bordas em onda entre as camadas, cartão do produto em foco, bateia que balança na escada, conexões com luzes, um módulo aberto por vez e soma de avisos no módulo fechado.
+
 ## 2.8.0
 
 - Modo `garimpo`, inspirado na v0.4 do Garimpo: céu que muda com a hora, mapa de curvas de nível, terreno em corte, menu em camadas com recolher e fixar, manchete centralizada, funil em losangos, fila do que fazer, faixa de números e esteira em colunas. Claro, escuro e celular.

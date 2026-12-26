@@ -32,7 +32,9 @@ Casca: `.gp-painel` > `nav.gp-menu` + `main.gp-meio`.
 | Menu | `.gp-marca`, depois `.gp-camadas` com um `.gp-camada` por módulo e o `.gp-pe` (usuário) |
 | Módulo que abre | `button.gp-item[aria-expanded]` seguido de `.gp-ramo > div` com os links |
 | Item | `a.gp-item[href="#tela"]` > `<i>ícone</i><span class="gp-nome">Nome</span>`, contador em `<b>` |
-| Marcador | `span.gp-marcador` dentro de `.gp-camadas` |
+| Marcador | `span.gp-marcador` vazio dentro de `.gp-camadas`: vira uma bateia que balança ao andar. Ponha um SVG dentro para usar outro desenho |
+| Produto em foco | `a.gp-foco` > `<i>ícone</i><span class="gp-nome"><small>Vendendo</small><strong>Nome</strong></span>`, entre a marca e as camadas |
+| Conexões | `a.gp-item.gp-conex` no `.gp-pe`, com `span.gp-luzes` > `<s class="is-on">` por conexão ligada |
 | Fixar ou recolher | `button.gp-fixar`. Recolhido vira faixa de ícones que abre com mouse ou teclado |
 | Telas | `section.gp-tela#id[data-nome]`, trocadas pelo `#` da URL; `[data-gp-titulo]` recebe o nome |
 | Tema | botão `data-gp-tema`; `data-tema="claro|escuro"` no `<html>` |
