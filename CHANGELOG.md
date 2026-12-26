@@ -1,5 +1,9 @@
 # Novidades
 
+## 2.9.0
+
+- Menu em camadas também no modo painel (`assets/menu-camadas/`), sem mudar o HTML do menu. Variante `neutro`. Exemplo em `exemplos/menu-camadas.html`.
+
 ## 2.8.1
 
 - Modo `garimpo`, menu: bordas em onda entre as camadas, cartão do produto em foco, bateia que balança na escada, conexões com luzes, um módulo aberto por vez e soma de avisos no módulo fechado.

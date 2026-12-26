@@ -110,6 +110,16 @@ Céu que muda com a hora, mapa de curvas de nível, terreno em corte, menu em ca
 
 Inspirado no [Garimpo](https://github.com/matheusmongarde/garimpo), de Matheus Mongarde (MIT). Código, desenhos, marca e dados do exemplo são deste pacote.
 
+### O mesmo menu no modo painel
+
+![Menu em camadas no painel](previews/menu-camadas.png)
+
+```
+/estilo-mongarde aplica o modo painel com o menu em camadas
+```
+
+`class="sidebar camadas"` (ou `camadas neutro`, só cinzas). Exemplo: `exemplos/menu-camadas.html`.
+
 ## Carteira: painel de números
 
 | Claro | Escuro |

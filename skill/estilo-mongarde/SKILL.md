@@ -70,6 +70,7 @@ Em projeto Tailwind, importe estes CSS depois do preflight e leve os tokens (`:r
 | Landing page, bonecos 3D, demo jogável | `references/vitrine.md` (arquivos em `assets/vitrine/`) |
 | Painel de investimentos, finanças, números com mini-gráficos | `references/carteira.md` (arquivos em `assets/carteira/`) |
 | Vendas, funil, CRM com paisagem | `references/garimpo.md` (arquivos em `assets/garimpo/`) |
+| Menu lateral em camadas no painel, "menu do Garimpo" | `references/menu-camadas.md` (arquivos em `assets/menu-camadas/`) |
 | Achar uma classe | `references/classes.md`, depois `grep` em `assets/original/` |
 | Componentes React prontos | `assets/componentes/` (`Kit.tsx`, `Medidores.tsx`, `BuscaCliente.tsx`, animações) |
 | Como o original montou uma tela | `assets/codigo-telas/` (referência: depende dos dados dele, copie a marcação) |
