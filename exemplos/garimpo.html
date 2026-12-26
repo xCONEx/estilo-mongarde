@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filão · exemplo do modo garimpo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../skill/estilo-mongarde/assets/garimpo/garimpo.css">
+  <!-- Modo garimpo, inspirado no Garimpo de Matheus Mongarde (MIT). Marca, negócios e valores inventados. -->
+</head>
+<body class="gp">
+<div class="gp-painel">
+  <nav class="gp-menu" aria-label="Menu">
+    <div class="gp-marca"><span class="gp-selo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l4 6-9 10-9-10z"/><path d="M3 10h18"/></svg></span><span class="gp-nome">Filão</span><button type="button" class="gp-fixar gp-nome" aria-pressed="true" aria-label="Recolher ou fixar o menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4h6l-1 6 3 4H7l3-4zM12 14v6"/></svg></button></div>
+    <div class="gp-camadas">
+      <span class="gp-marcador" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l4 6-9 10-9-10z"/><path d="M3 10h18"/></svg></span>
+      <div class="gp-camada"><a class="gp-item" href="#hoje"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 6v3M5 11l2 2M19 11l-2 2"/></svg></i><span class="gp-nome">Hoje</span></a></div>
+      <div class="gp-camada">
+        <button type="button" class="gp-item" aria-expanded="false"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></i><span class="gp-nome">Achar</span></button>
+        <div class="gp-ramo"><div><a class="gp-item" href="#buscar"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></i><span class="gp-nome">Buscar</span></a></div></div>
+      </div>
+      <div class="gp-camada">
+        <button type="button" class="gp-item" aria-expanded="false"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg></i><span class="gp-nome">Vender</span></button>
+        <div class="gp-ramo"><div><a class="gp-item" href="#esteira"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M12 5v9M18 5v12"/></svg></i><span class="gp-nome">Esteira</span></a><a class="gp-item" href="#cobrancas"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 13h2"/></svg></i><span class="gp-nome">Cobranças</span><b>1</b></a></div></div>
+      </div>
+      <div class="gp-camada"><a class="gp-item" href="#conta"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></i><span class="gp-nome">Conta</span></a></div>
+    </div>
+    <div class="gp-pe"><div class="gp-eu"><i>L</i><div class="gp-nome">Lia Prado<small>lia@exemplo.com</small></div></div></div>
+  </nav>
+
+  <main class="gp-meio">
+    <div class="gp-barra"><strong><span data-gp-titulo>Hoje</span><span class="gp-chip">Sex, 25 de dez</span></strong><button type="button" class="gp-bt" data-gp-tema>Tema</button></div>
+
+    <section class="gp-tela" id="hoje" data-nome="Hoje">
+      <header class="gp-topo"><h1>Boa noite, Lia</h1><div class="gp-acoes"><button type="button" class="gp-bt">Ligar pagamento</button></div></header>
+      <ol class="gp-funil"><li><strong>2</strong><span>Encontrado</span></li><li><strong>2</strong><span>Prévia pronta</span></li><li><strong>3</strong><span>Contatado</span></li><li><strong>3</strong><span>Respondeu</span></li><li><strong>2</strong><span>Fechado</span></li></ol>
+      <section class="gp-caixa gp-grupo is-hachura"><header><strong>3</strong><h2>Esperam sua resposta</h2></header>
+        <ul class="gp-lista"><li class="gp-linha"><i class="gp-rosto" style="--cor:#46586a">OL</i><div><h3>Ótica Lume<small>há 2 h</small></h3><p>Ficou lindo! Quanto fica?</p></div><button type="button" class="gp-bt is-cheio">Responder</button></li><li class="gp-linha"><i class="gp-rosto" style="--cor:#b3245c">PA</i><div><h3>Padaria Aurora<small>há 4 h</small></h3><p>Gostei. Dá para pôr o nosso horário?</p></div><button type="button" class="gp-bt is-cheio">Responder</button></li><li class="gp-linha"><i class="gp-rosto" style="--cor:#0e7490">VB</i><div><h3>Vet Bichano<small>há 1 d</small></h3><p>Me manda o link de novo?</p></div><button type="button" class="gp-bt is-cheio">Responder</button></li></ul></section>
+      <section class="gp-caixa gp-grupo is-hachura" style="--hachura:var(--h-areia)"><header><strong>1</strong><h2>Esperam a entrega</h2></header>
+        <ul class="gp-lista"><li class="gp-linha"><i class="gp-rosto" style="--cor:#a35c07">OF</i><div><h3>Oficina Farol<small>há 1 d</small></h3><p>Pago. Pode publicar.</p></div><button type="button" class="gp-bt">Entreguei</button></li></ul></section>
+    </section>
+
+    <section class="gp-tela" id="buscar" data-nome="Buscar" hidden>
+      <header class="gp-topo"><h1>Onde vamos procurar?</h1><div class="gp-acoes"><input class="gp-campo" aria-label="Cidade" placeholder="Cidade"><input class="gp-campo" aria-label="Tipo de negócio" placeholder="Tipo de negócio"><button type="button" class="gp-bt is-cheio">Buscar</button></div></header>
+    </section>
+
+    <section class="gp-tela" id="esteira" data-nome="Esteira" hidden>
+      <header class="gp-topo"><h1>10 negócios andando</h1><div class="gp-acoes"><input class="gp-campo" aria-label="Buscar nome ou cidade" placeholder="Buscar nome ou cidade"><button type="button" class="gp-bt is-cheio">Cadastrar</button></div></header>
+      <div class="gp-caixa gp-esteira">
+        <div class="gp-coluna" style="--cor:#aab2c0"><header><h2>Encontrado</h2><strong>2</strong></header><article class="gp-cartao"><i class="gp-rosto" style="--cor:#a35c07">FN</i><h3>Forno da Nona</h3><p>Santos</p></article><article class="gp-cartao"><i class="gp-rosto" style="--cor:#0e7490">BF</i><h3>Bairro Fitness</h3><p>Niterói</p></article></div>
+        <div class="gp-coluna" style="--cor:#a9bdf5"><header><h2>Prévia pronta</h2><strong>2</strong></header><article class="gp-cartao is-quente"><i class="gp-rosto" style="--cor:#b3245c">SL</i><h3>Studio Lume</h3><p>Olinda</p></article><article class="gp-cartao is-quente"><i class="gp-rosto" style="--cor:#0e7490">PF</i><h3>Pet Feliz</h3><p>Recife</p></article></div>
+        <div class="gp-coluna" style="--cor:#cbb2f7"><header><h2>Contatado</h2><strong>2</strong></header><article class="gp-cartao"><i class="gp-rosto" style="--cor:#6b54d1">PF</i><h3>Pastel da Flor</h3><p>Sorocaba</p><p>Olá! Vi as avaliações...</p></article><article class="gp-cartao"><i class="gp-rosto" style="--cor:#a35c07">CM</i><h3>Café Mirante</h3><p>Ouro Preto</p><p>Fiz esta página...</p></article></div>
+        <div class="gp-coluna" style="--cor:#f3bd45"><header><h2>Respondeu</h2><strong>2</strong></header><article class="gp-cartao is-quente"><i class="gp-rosto" style="--cor:#46586a">OL</i><h3>Ótica Lume</h3><p>Contagem</p><p>Quanto fica?</p></article><article class="gp-cartao is-quente"><i class="gp-rosto" style="--cor:#b3245c">PA</i><h3>Padaria Aurora</h3><p>Curitiba</p><p>Gostei!</p></article></div>
+        <div class="gp-coluna" style="--cor:#6ee7a4"><header><h2>Fechado</h2><strong>2</strong></header><article class="gp-cartao"><i class="gp-rosto" style="--cor:#a35c07">OF</i><h3>Oficina Farol</h3><p>Joinville</p><b>R$ 690,00</b></article><article class="gp-cartao"><i class="gp-rosto" style="--cor:#6b54d1">BS</i><h3>Belo Sorriso</h3><p>Franca</p><b>R$ 890,00</b></article></div>
+      </div>
+    </section>
+
+    <section class="gp-tela" id="cobrancas" data-nome="Cobranças" hidden>
+      <header class="gp-topo"><h1>R$ 790,00 a receber</h1><div class="gp-abas" aria-label="Filtro"><button type="button" aria-pressed="true">Todas</button><button type="button" aria-pressed="false">Abertas</button></div></header>
+      <div class="gp-caixa gp-faixa is-hachura"><div><span>Recebido</span><strong>R$ 1.580,00</strong></div><div><span>Pagamentos</span><strong>2</strong></div><div><span>Link no ar</span><strong>1</strong></div><div><span>Viraram pagamento</span><strong>67%</strong></div></div>
+      <div class="gp-caixa"><ul class="gp-lista"><li class="gp-linha"><i class="gp-rosto" style="--cor:#b3245c">PA</i><div><h3>Site pronto<small>Padaria Aurora</small></h3><p>há 1 h</p></div><span class="gp-status is-espera">Aguardando</span><strong class="num">R$ 790,00</strong><button type="button" class="gp-bt">Copiar link</button></li><li class="gp-linha"><i class="gp-rosto" style="--cor:#a35c07">OF</i><div><h3>Site pronto<small>Oficina Farol</small></h3><p>há 1 d</p></div><span class="gp-status is-ok">Paga</span><strong class="num">R$ 690,00</strong><button type="button" class="gp-bt is-cheio">Entreguei</button></li></ul></div>
+    </section>
+
+    <section class="gp-tela" id="conta" data-nome="Conta" hidden>
+      <header class="gp-topo"><h1>Sua conta</h1></header>
+    </section>
+    <p class="gp-aviso">Exemplo com dados inventados.</p>
+  </main>
+</div>
+<script src="../skill/estilo-mongarde/assets/garimpo/garimpo.js"></script>
+<script>MongardeGarimpo.iniciar();</script>
+</body>
+</html>

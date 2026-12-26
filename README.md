@@ -94,6 +94,22 @@ Peça dizendo o que vende, a cor, os bonecos e a demo:
 
 Inspirado em [deidegraca.com.br](https://deidegraca.com.br), de Matheus Mongarde. O código e os bonecos são deste pacote; os personagens do site dele não estão incluídos. Usa [Three.js](https://threejs.org) (MIT), carregado do jsDelivr.
 
+## Garimpo: sistema com funil
+
+| Noite | Claro |
+|---|---|
+| ![Modo garimpo, tela Hoje](previews/garimpo.png) | ![Modo garimpo claro](previews/garimpo-claro.png) |
+
+![Esteira em colunas](previews/garimpo-esteira.png)
+
+```
+/estilo-mongarde faz meu CRM no modo garimpo, com o funil na tela inicial, a esteira e as cobranças
+```
+
+Céu que muda com a hora, mapa de curvas de nível, terreno em corte, menu em camadas de terra, manchete grande e esteira. Exemplo: `exemplos/garimpo.html`.
+
+Inspirado no [Garimpo](https://github.com/matheusmongarde/garimpo), de Matheus Mongarde (MIT). Código, desenhos, marca e dados do exemplo são deste pacote.
+
 ## Carteira: painel de números
 
 | Claro | Escuro |
@@ -126,6 +142,7 @@ Inspirado no Carteirada, de Matheus Mongarde. Código, marca e dados do exemplo 
 - Menu lateral que recolhe, gaveta no celular, barra de cima e entrada animada (`assets/casca.js` para quem não usa React).
 - `assets/vitrine/`: modo vitrine (CSS, comportamento, motor dos bonecos e demos extras).
 - `assets/carteira/`: modo carteira (CSS e comportamento, sem dependências).
+- `assets/garimpo/`: modo garimpo (CSS e comportamento, sem dependências).
 - `references/`: padrões de composição, modos vitrine e carteira, mapa de ícones e índice de classes.
 - `exemplos/`: financeiro, clientes, formulário, componentes, academia, vitrine, peças da vitrine e carteira. Abra no navegador; o botão **Tema** alterna claro e escuro. Os dados são fictícios e a fonte vem do Google Fonts.
 

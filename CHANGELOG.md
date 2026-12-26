@@ -1,5 +1,10 @@
 # Novidades
 
+## 2.8.0
+
+- Modo `garimpo`, inspirado na v0.4 do Garimpo: céu que muda com a hora, mapa de curvas de nível, terreno em corte, menu em camadas com recolher e fixar, manchete centralizada, funil em losangos, fila do que fazer, faixa de números e esteira em colunas. Claro, escuro e celular.
+- Exemplo em `exemplos/garimpo.html`.
+
 ## 2.7.0
 
 - Carteira: widget de resumo (`MongardeCarteira.widget`), com interruptor, total que se esconde pelo olho, destaque, lista do que vem, escala de renda contra inflação e juros e cartõezinhos. `flutuante` abre como painel a partir de um botão.

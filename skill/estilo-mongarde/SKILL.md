@@ -1,6 +1,6 @@
 ---
 name: estilo-mongarde
-description: Aplica o estilo visual de Matheus Mongarde (o do ZapFlow OS) em qualquer interface - painel sóbrio em preto, branco e cinza, cartões muito arredondados, menu lateral flutuante, medidores de vidro com acento coral, temas claro e escuro. Use sempre que pedirem "estilo ZapFlow", "estilo Mongarde", "design do zapflow", "igual ao zapflow", ou um redesign/tela nova de dashboard, CRM, sistema financeiro ou painel administrativo "nesse estilo", mesmo sem citar o nome. Também cobre o modo vitrine, para landing page no estilo do site deidegraca.com.br - bonecos ou robozinhos de pelúcia em 3D andando, mascote e demo jogável - e o modo carteira, para painel de investimentos, finanças ou métricas no estilo do Carteirada - fundo areia e caramelo ou terminal escuro e laranja, números em letra mono, fita de cotações, mini-gráficos, calendário de proventos, simulador, linha do tempo de crises tela de abertura com mural de cotações e widget de resumo.
+description: Aplica o estilo visual de Matheus Mongarde (o do ZapFlow OS) em qualquer interface - painel sóbrio em preto, branco e cinza, cartões muito arredondados, menu lateral flutuante, medidores de vidro com acento coral, temas claro e escuro. Use sempre que pedirem "estilo ZapFlow", "estilo Mongarde", "design do zapflow", "igual ao zapflow", ou um redesign/tela nova de dashboard, CRM, sistema financeiro ou painel administrativo "nesse estilo", mesmo sem citar o nome. Também cobre o modo vitrine, para landing page no estilo do site deidegraca.com.br - bonecos ou robozinhos de pelúcia em 3D andando, mascote e demo jogável - e o modo carteira, para painel de investimentos, finanças ou métricas no estilo do Carteirada - fundo areia e caramelo ou terminal escuro e laranja, números em letra mono, fita de cotações, mini-gráficos, calendário de proventos, simulador, linha do tempo de crises tela de abertura com mural de cotações e widget de resumo. Também o modo garimpo, para sistema de vendas, prospecção ou CRM no estilo do Garimpo - paisagem com céu, mapa de curvas de nível e terreno em corte, menu em camadas de terra, destaque em ouro, funil em losangos e esteira em colunas.
 ---
 
 # Estilo Mongarde
@@ -18,11 +18,12 @@ Padrão é o original. Se o usuário pedir outra cara, ofereça: `energia` (fund
 
 As versões e peças `.vr-*` são acréscimos desta skill, não do design original: não as atribua a Matheus Mongarde.
 
-## Painel, vitrine ou carteira
+## Painel, vitrine, carteira ou garimpo
 
 - **Painel** (padrão): sistema, CRM, dashboard. Siga o resto deste arquivo.
 - **Vitrine**: landing page ou página de divulgação, "igual ao deidegraca", bonecos, robozinhos, mascote, demo jogável. Leia `references/vitrine.md` e use só `assets/vitrine/`. Não misture com `styles.css` e `kit.css` na mesma página.
 - **Carteira**: painel de números (investimentos, renda, finanças pessoais, vendas), "igual ao Carteirada", cara de terminal, fita de cotações, calendário de proventos, simulador, linha do tempo de crises, tela de entrada com mural de cotações, widget de resumo (barra de menus), célula editável. Leia `references/carteira.md` e use só `assets/carteira/`. Também não misture com o CSS do painel.
+- **Garimpo**: sistema com funil (prospecção, vendas, CRM, cobranças), "igual ao Garimpo", paisagem no fundo, menu em camadas, esteira. Leia `references/garimpo.md` e use só `assets/garimpo/`.
 
 ## Antes de codar
 
@@ -68,6 +69,7 @@ Em projeto Tailwind, importe estes CSS depois do preflight e leve os tokens (`:r
 | Ícone certo e tamanhos | `references/icones.md` (arquivos em `assets/icones/`) |
 | Landing page, bonecos 3D, demo jogável | `references/vitrine.md` (arquivos em `assets/vitrine/`) |
 | Painel de investimentos, finanças, números com mini-gráficos | `references/carteira.md` (arquivos em `assets/carteira/`) |
+| Vendas, funil, CRM com paisagem | `references/garimpo.md` (arquivos em `assets/garimpo/`) |
 | Achar uma classe | `references/classes.md`, depois `grep` em `assets/original/` |
 | Componentes React prontos | `assets/componentes/` (`Kit.tsx`, `Medidores.tsx`, `BuscaCliente.tsx`, animações) |
 | Como o original montou uma tela | `assets/codigo-telas/` (referência: depende dos dados dele, copie a marcação) |
